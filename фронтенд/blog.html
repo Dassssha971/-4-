@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Блог | Траффик-Пульс РФ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/blog.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-waves"></i>
+                    <span>Траффик-Пульс</span>
+                </a>
+                <div class="nav-links">
+                    <a href="features.html">Возможности</a>
+                    <a href="cities.html">Города</a>
+                    <a href="about.html">О проекте</a>
+                    <a href="select-city.html" class="btn-outline">Выбрать город</a>
+                    <a href="login.html" class="btn-primary">Войти</a>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero hero-small">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Блог</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Новости, исследования и полезные материалы о транспортной аналитике
+                </p>
+                <div class="blog-categories">
+                    <button class="category-btn active">Все статьи</button>
+                    <button class="category-btn">Аналитика</button>
+                    <button class="category-btn">Новости</button>
+                    <button class="category-btn">Кейсы</button>
+                    <button class="category-btn">Обучение</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="blog-main">
+        <div class="container">
+            <div class="blog-grid">
+                <article class="blog-card featured">
+                    <div class="blog-card-image">
+                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="ИИ в транспортной аналитике">
+                        <span class="blog-badge">Новое</span>
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-meta">
+                            <span class="blog-category">Аналитика</span>
+                            <span class="blog-date"><i class="far fa-calendar"></i> 15 марта 2025</span>
+                            <span class="blog-read-time"><i class="far fa-clock"></i> 5 мин чтения</span>
+                        </div>
+                        <h3><a href="blog-post.html">Как искусственный интеллект меняет транспортную аналитику</a></h3>
+                        <p>Исследование о том, как алгоритмы машинного обучения помогают предсказывать пробки и оптимизировать маршруты...</p>
+                        <div class="blog-author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Автор">
+                            <div>
+                                <strong>Иван Петров</strong>
+                                <span>Ведущий аналитик</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-card-image">
+                        <img src="https://images.unsplash.com/photo-1519508233993-b4f5e8ac3a24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Москва транспорт">
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-meta">
+                            <span class="blog-category">Кейс</span>
+                            <span class="blog-date"><i class="far fa-calendar"></i> 10 марта 2025</span>
+                        </div>
+                        <h3><a href="#">Анализ транспортных потоков Москвы за 2024 год</a></h3>
+                        <p>Подробный разбор изменений в транспортной системе столицы и их влияния на городскую мобильность...</p>
+                    </div>
+                </article>
+
+                <!-- Добавьте больше статей по аналогии -->
+            </div>
+
+            <div class="pagination">
+                <a href="#" class="page-link active">1</a>
+                <a href="#" class="page-link">2</a>
+                <a href="#" class="page-link">3</a>
+                <span class="page-link">...</span>
+                <a href="#" class="page-link">10</a>
+                <a href="#" class="page-link next">Далее <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <!-- Такой же футер как в index.html -->
+        <!-- С активной ссылкой на Блог -->
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/blog.js"></script>
+</body>
+</html>

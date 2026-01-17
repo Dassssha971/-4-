@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подать заявку | Траффик-Пульс РФ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Навигация -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-waves"></i>
+                    <span>Траффик-Пульс</span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html">Главная</a>
+                    <a href="features.html">Возможности</a>
+                    <a href="cities.html">Города</a>
+                    <a href="about.html">О проекте</a>
+                    <a href="select-city.html" class="btn-outline">Выбрать город</a>
+                    <a href="login.html" class="btn-primary">Войти</a>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Герой-секция -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Подать заявку</span><br>
+                    на подключение города
+                </h1>
+                <p class="hero-subtitle">
+                    Станьте частью национальной системы мониторинга транспорта
+                </p> 
+            </div>
+        </div>
+    </section>
+
+    <!-- Шаги подключения -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Как подключить ваш город?</h2>
+            <p class="section-subtitle">Процесс подключения занимает всего 3 шага</p>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Заявка</h3>
+                        <p>Отправьте заявку на подключение вашего города через форму на сайте</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Интеграция</h3>
+                        <p>Наши специалисты подключают данные вашего города к системе</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Запуск</h3>
+                        <p>Город появляется на карте и доступен для всех пользователей</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма заявки -->
+    <section class="features features-light">
+        <div class="container">
+            <div class="form-container">
+                <div class="form-progress">
+                    <div class="progress-step active">
+                        <div class="step-circle">1</div>
+                        <div class="step-label">
+                            <span class="step-title">Шаг 1</span>
+                            <span class="step-desc">Информация о городе</span>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-step">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">
+                            <span class="step-title">Шаг 2</span>
+                            <span class="step-desc">Транспортная инфраструктура</span>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-step">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">
+                            <span class="step-title">Шаг 3</span>
+                            <span class="step-desc">Контактная информация</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <form id="requestForm" class="request-form">
+                    <!-- Шаг 1 -->
+                    <div class="form-step active" id="step1">
+                        <div class="form-header">
+                            <i class="fas fa-city"></i>
+                            <h3>Информация о городе</h3>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cityName">Название города *</label>
+                            <input type="text" id="cityName" name="cityName" required placeholder="Например: Москва">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="region">Регион / Область *</label>
+                                <input type="text" id="region" name="region" required placeholder="Например: Московская область">
+                            </div>
+                            <div class="form-group">
+                                <label for="population">Население (тыс. чел.) *</label>
+                                <input type="number" id="population" name="population" required placeholder="Например: 12000">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cityType">Тип населенного пункта *</label>
+                            <select id="cityType" name="cityType" required>
+                                <option value="">Выберите тип...</option>
+                                <option value="city">Город</option>
+                                <option value="town">Поселок городского типа</option>
+                                <option value="village">Село / Деревня</option>
+                                <option value="district">Район города</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn-primary next-step" data-next="step2">
+                                Далее <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Шаг 2 -->
+                    <div class="form-step" id="step2">
+                        <div class="form-header">
+                            <i class="fas fa-car"></i>
+                            <h3>Транспортная инфраструктура</h3>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="vehiclesCount">Примерное количество транспорта *</label>
+                                <input type="number" id="vehiclesCount" name="vehiclesCount" required placeholder="Например: 50000">
+                            </div>
+                            <div class="form-group">
+                                <label for="publicTransport">Количество единиц общественного транспорта</label>
+                                <input type="number" id="publicTransport" name="publicTransport" placeholder="Например: 2000">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Доступные источники данных *</label>
+                            <div class="checkboxes">
+                                <label class="checkbox">
+                                    <input type="checkbox" name="dataSources" value="camera">
+                                    <span>Дорожные камеры</span>
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" name="dataSources" value="gps">
+                                    <span>GPS-трекеры общественного транспорта</span>
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" name="dataSources" value="sensors">
+                                    <span>Датчики движения</span>
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" name="dataSources" value="api">
+                                    <span>Внешние API (Яндекс.Карты, 2ГИС)</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn-outline prev-step" data-prev="step1">
+                                <i class="fas fa-arrow-left"></i> Назад
+                            </button>
+                            <button type="button" class="btn-primary next-step" data-next="step3">
+                                Далее <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Шаг 3 -->
+                    <div class="form-step" id="step3">
+                        <div class="form-header">
+                            <i class="fas fa-user-tie"></i>
+                            <h3>Контактная информация</h3>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">ФИО контактного лица *</label>
+                                <input type="text" id="contactName" name="contactName" required placeholder="Иванов Иван Иванович">
+                            </div>
+                            <div class="form-group">
+                                <label for="position">Должность *</label>
+                                <input type="text" id="position" name="position" required placeholder="Начальник транспортного управления">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="organization">Организация *</label>
+                                <input type="text" id="organization" name="organization" required placeholder="Администрация города">
+                            </div>
+                            <div class="form-group">
+                                <label for="department">Отдел / Управление</label>
+                                <input type="text" id="department" name="department" placeholder="Транспортное управление">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required placeholder="contact@city.gov.ru">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+7 (XXX) XXX-XX-XX">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="additionalInfo">Дополнительные сведения или пожелания</label>
+                            <textarea id="additionalInfo" name="additionalInfo" rows="4" placeholder="Расскажите о специфике транспортной системы вашего города..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox agreement">
+                                <input type="checkbox" name="terms" required>
+                                <span>Я согласен с обработкой персональных данных *</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn-outline prev-step" data-prev="step2">
+                                <i class="fas fa-arrow-left"></i> Назад
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-paper-plane"></i> Отправить заявку
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="demo">
+        <div class="container">
+            <div class="demo-content">
+                <h2 class="section-title">Преимущества подключения</h2>
+                <p class="section-subtitle">Почему города выбирают нашу платформу</p>
+                
+                <div class="benefits">
+                    <div class="benefit">
+                        <div class="benefit-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Аналитика для оптимизации</h4>
+                        <p>Детальная статистика транспортных потоков для принятия управленческих решений</p>
+                    </div>
+                    
+                    <div class="benefit">
+                        <div class="benefit-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h4>Бесплатно для городов</h4>
+                        <p>Подключение и использование платформы для государственных структур полностью бесплатно</p>
+                    </div>
+                    
+                    <div class="benefit">
+                        <div class="benefit-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h4>Техническая поддержка</h4>
+                        <p>Наша команда помогает на всех этапах подключения и использования системы</p>
+                    </div>
+                    
+                    <div class="benefit">
+                        <div class="benefit-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Для жителей города</h4>
+                        <p>Улучшение транспортной ситуации и повышение качества жизни горожан</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container"> 
+            <div class="cta-content">
+                <h2>Остались вопросы?</h2>
+                <p>Свяжитесь с нашими специалистами для консультации</p>
+                
+                <div class="cta-actions">
+                    <a href="tel:+78001234567" class="btn-primary btn-large">
+                        <i class="fas fa-phone"></i>
+                        +7 (800) 123-45-67
+                    </a>
+                    <a href="mailto:partners@traffic-pulse.ru" class="btn-outline btn-large">
+                        <i class="fas fa-envelope"></i>
+                        partners@traffic-pulse.ru
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-waves"></i>
+                        <span>Траффик-Пульс</span>
+                    </a>
+                    <p class="footer-description">
+                        Национальная платформа мониторинга транспортных потоков в реальном времени для городов России
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Подключение</h4>
+                    <ul>
+                        <li><a href="request.html" class="active">Подать заявку</a></li>
+                        <li><a href="#">Для муниципалитетов</a></li>
+                        <li><a href="#">Для коммерческих организаций</a></li>
+                        <li><a href="#">Партнерская программа</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="#">Документация API</a></li>
+                        <li><a href="#">Кейсы городов</a></li>
+                        <li><a href="#">База знаний</a></li>
+                        <li><a href="#">Партнеры</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="mailto:partners@traffic-pulse.ru">partners@traffic-pulse.ru</a></li>
+                        <li><a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+                        <li>Москва, ул. Тверская, 7</li>
+                        <li>Пн-Пт: 9:00-18:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Траффик-Пульс. Все права защищены.</p>
+                <div class="footer-links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Условия использования</a>
+                    <a href="#">Карта сайта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Управление шагами формы
+            const formSteps = document.querySelectorAll('.form-step');
+            const progressSteps = document.querySelectorAll('.progress-step');
+            
+            // Показать первый шаг
+            showStep('step1');
+            
+            // Обработчики кнопок "Далее"
+            document.querySelectorAll('.next-step').forEach(button => {
+                button.addEventListener('click', function() {
+                    const currentStep = this.closest('.form-step');
+                    const nextStepId = this.getAttribute('data-next');
+                    
+                    // Проверка заполнения обязательных полей
+                    if (!validateStep(currentStep)) {
+                        return;
+                    }
+                    
+                    // Переход к следующему шагу
+                    showStep(nextStepId);
+                });
+            });
+            
+            // Обработчики кнопок "Назад"
+            document.querySelectorAll('.prev-step').forEach(button => {
+                button.addEventListener('click', function() {
+                    const prevStepId = this.getAttribute('data-prev');
+                    showStep(prevStepId);
+                });
+            });
+            
+            // Функция показа шага
+            function showStep(stepId) {
+                // Скрыть все шаги
+                formSteps.forEach(step => {
+                    step.classList.remove('active');
+                });
+                
+                // Показать выбранный шаг
+                document.getElementById(stepId).classList.add('active');
+                
+                // Обновить индикатор прогресса
+                const stepNumber = parseInt(stepId.replace('step', ''));
+                updateProgress(stepNumber);
+            }
+            
+            // Функция обновления индикатора прогресса
+            function updateProgress(currentStep) {
+                progressSteps.forEach((step, index) => {
+                    if (index < currentStep) {
+                        step.classList.add('active');
+                    } else {
+                        step.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Функция валидации шага
+            function validateStep(stepElement) {
+                const requiredInputs = stepElement.querySelectorAll('input[required], select[required]');
+                let isValid = true;
+                
+                requiredInputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        isValid = false;
+                        input.classList.add('error');
+                    } else {
+                        input.classList.remove('error');
+                    }
+                });
+                
+                // Проверка чекбоксов (только для шага 2)
+                if (stepElement.id === 'step2') {
+                    const checkboxes = stepElement.querySelectorAll('input[type="checkbox"][name="dataSources"]');
+                    const checked = Array.from(checkboxes).some(cb => cb.checked);
+                    
+                    if (!checked) {
+                        isValid = false;
+                        alert('Пожалуйста, выберите хотя бы один источник данных.');
+                    }
+                }
+                
+                if (!isValid) {
+                    alert('Пожалуйста, заполните все обязательные поля.');
+                }
+                
+                return isValid;
+            }
+            
+            // Форматирование телефона
+            const phoneInput = document.getElementById('phone');
+            if (phoneInput) {
+                phoneInput.addEventListener('input', function(e) {
+                    let value = this.value.replace(/\D/g, '');
+                    
+                    if (value.length > 0) {
+                        value = '+7 ' + value.substring(1);
+                        
+                        if (value.length > 6) {
+                            value = value.substring(0, 6) + ' ' + value.substring(6);
+                        }
+                        if (value.length > 10) {
+                            value = value.substring(0, 10) + '-' + value.substring(10);
+                        }
+                        if (value.length > 13) {
+                            value = value.substring(0, 13) + '-' + value.substring(13);
+                        }
+                    }
+                    
+                    this.value = value.substring(0, 18);
+                });
+            }
+            
+            // Отправка формы
+            const requestForm = document.getElementById('requestForm');
+            if (requestForm) {
+                requestForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Проверка согласия
+                    const termsCheckbox = this.querySelector('input[name="terms"]');
+                    if (!termsCheckbox.checked) {
+                        alert('Пожалуйста, согласитесь с обработкой персональных данных.');
+                        return;
+                    }
+                    
+                    // Имитация отправки
+                    alert('Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.');
+                    this.reset();
+                    
+                    // Сброс к первому шагу
+                    showStep('step1');
+                });
+            }
+        });
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,756 @@
+/* careers.css - Стили для страницы Вакансий */
+
+/* Общие стили */
+.hero-small {
+    padding: 8rem 0 3rem;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), rgba(217, 119, 6, 0.05));
+}
+
+.careers {
+    padding: 4rem 0;
+    background: var(--light);
+    min-height: 70vh;
+}
+
+/* Вступление */
+.careers-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 4rem;
+}
+
+.careers-intro h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark);
+    background: linear-gradient(135deg, var(--warning), #d97706);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.careers-intro p {
+    font-size: 1.125rem;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 3rem;
+}
+
+/* Культура компании */
+.culture-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.culture-card {
+    background: white;
+    border-radius: 1.25rem;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.culture-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--warning);
+}
+
+.culture-card i {
+    font-size: 2.5rem;
+    color: var(--warning);
+    margin-bottom: 1.5rem;
+    background: rgba(245, 158, 11, 0.1);
+    width: 70px;
+    height: 70px;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.culture-card:hover i {
+    background: var(--warning);
+    color: white;
+    transform: rotate(5deg) scale(1.1);
+}
+
+.culture-card h4 {
+    color: var(--dark);
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.culture-card p {
+    color: var(--gray);
+    line-height: 1.5;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* Вакансии */
+.vacancies {
+    margin-bottom: 4rem;
+}
+
+.vacancies .section-title {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Фильтры вакансий */
+.vacancy-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--gray-light);
+}
+
+.filter-btn {
+    padding: 0.6rem 1.5rem;
+    background: var(--light);
+    border: 2px solid var(--gray-light);
+    border-radius: 2rem;
+    font-weight: 500;
+    color: var(--dark);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.filter-btn:hover {
+    border-color: var(--warning);
+    color: var(--warning);
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, var(--warning), #d97706);
+    color: white;
+    border-color: transparent;
+    box-shadow: var(--shadow-md);
+}
+
+.filter-btn i {
+    font-size: 0.9rem;
+}
+
+/* Сетка вакансий */
+.vacancies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.vacancy-card {
+    background: white;
+    border-radius: 1.25rem;
+    padding: 2rem;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.vacancy-card:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, var(--warning), #d97706);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.vacancy-card:hover:before {
+    opacity: 1;
+}
+
+.vacancy-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--warning);
+}
+
+/* Заголовок вакансии */
+.vacancy-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+}
+
+.vacancy-header h3 {
+    flex: 1;
+    min-width: 250px;
+    color: var(--dark);
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* Теги вакансии */
+.vacancy-tag {
+    padding: 0.35rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.vacancy-tag.remote {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+}
+
+.vacancy-tag.office {
+    background: linear-gradient(135deg, var(--success), #059669);
+    color: white;
+}
+
+.vacancy-tag.hybrid {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    color: white;
+}
+
+.vacancy-tag.full-time {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--warning);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.vacancy-tag.part-time {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--primary);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.vacancy-tag.internship {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* Информация о вакансии */
+.vacancy-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+    color: var(--gray);
+    font-size: 0.95rem;
+}
+
+.vacancy-info span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.vacancy-info i {
+    color: var(--warning);
+    font-size: 1rem;
+}
+
+/* Описание вакансии */
+.vacancy-card p {
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex: 1;
+    font-size: 0.95rem;
+}
+
+/* Кнопка подробнее */
+.vacancy-card .btn-outline {
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem;
+    font-weight: 500;
+    border-color: var(--warning);
+    color: var(--warning);
+    margin-top: auto;
+    transition: all 0.3s ease;
+}
+
+.vacancy-card .btn-outline:hover {
+    background: var(--warning);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Процесс отбора */
+.application-process {
+    background: linear-gradient(135deg, var(--dark), #374151);
+    border-radius: 1.5rem;
+    padding: 3rem;
+    margin-top: 4rem;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.application-process:before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
+    z-index: 1;
+}
+
+.application-process > * {
+    position: relative;
+    z-index: 2;
+}
+
+.application-process h2 {
+    color: white;
+    margin-bottom: 3rem;
+    font-size: 2rem;
+}
+
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2.5rem;
+    position: relative;
+}
+
+.process-steps:before {
+    content: '';
+    position: absolute;
+    top: 50px;
+    left: 125px;
+    right: 125px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.2);
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .process-steps:before {
+        display: none;
+    }
+}
+
+.process-step {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.step-number {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--warning), #d97706);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.3);
+    transition: all 0.3s ease;
+}
+
+.process-step:hover .step-number {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 15px 30px rgba(245, 158, 11, 0.4);
+}
+
+.process-step h4 {
+    color: white;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.process-step p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Преимущества работы */
+.benefits-section {
+    margin-top: 4rem;
+    padding: 3rem;
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-lg);
+}
+
+.benefits-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--dark);
+    font-size: 2rem;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.benefit-item {
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+}
+
+.benefit-item:hover {
+    background: rgba(245, 158, 11, 0.05);
+    transform: translateY(-5px);
+}
+
+.benefit-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--warning), #d97706);
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.benefit-icon i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+.benefit-item h4 {
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+    font-size: 1.1rem;
+}
+
+.benefit-item p {
+    color: var(--gray);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Форма отклика */
+.application-form-container {
+    max-width: 800px;
+    margin: 4rem auto 0;
+    background: white;
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-xl);
+}
+
+.application-form-container h3 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--dark);
+    font-size: 1.75rem;
+}
+
+.application-form {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.upload-area {
+    border: 2px dashed var(--gray-light);
+    border-radius: 1rem;
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: var(--light);
+}
+
+.upload-area:hover {
+    border-color: var(--warning);
+    background: rgba(245, 158, 11, 0.05);
+}
+
+.upload-area i {
+    font-size: 3rem;
+    color: var(--warning);
+    margin-bottom: 1rem;
+}
+
+.upload-area p {
+    color: var(--gray);
+    margin-bottom: 0.5rem;
+}
+
+.upload-area small {
+    color: var(--gray-light);
+    font-size: 0.85rem;
+}
+
+.file-input {
+    display: none;
+}
+
+.file-list {
+    margin-top: 1rem;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: white;
+    border: 1px solid var(--gray-light);
+    border-radius: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.file-name {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--dark);
+}
+
+.file-name i {
+    color: var(--warning);
+}
+
+.file-size {
+    color: var(--gray);
+    font-size: 0.85rem;
+}
+
+.remove-file {
+    color: var(--danger);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+    font-size: 1rem;
+}
+
+.form-submit {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.form-submit .btn-primary {
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--warning), #d97706);
+}
+
+.form-submit .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .vacancies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+}
+
+@media (max-width: 992px) {
+    .careers {
+        padding: 3rem 0;
+    }
+    
+    .careers-intro h2 {
+        font-size: 2rem;
+    }
+    
+    .culture-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .process-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-small {
+        padding: 6rem 0 2rem;
+    }
+    
+    .careers-intro {
+        margin-bottom: 3rem;
+    }
+    
+    .careers-intro p {
+        font-size: 1rem;
+    }
+    
+    .culture-cards {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .vacancy-filters {
+        padding: 1rem;
+        gap: 0.5rem;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .filter-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    
+    .vacancies-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .vacancy-header h3 {
+        min-width: auto;
+        font-size: 1.25rem;
+    }
+    
+    .vacancy-info {
+        gap: 1rem;
+    }
+    
+    .application-process {
+        padding: 2rem;
+    }
+    
+    .application-process h2 {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .step-number {
+        width: 80px;
+        height: 80px;
+        font-size: 1.5rem;
+    }
+    
+    .benefits-section {
+        padding: 2rem;
+    }
+    
+    .benefits-section h2 {
+        font-size: 1.5rem;
+    }
+    
+    .application-form-container {
+        padding: 1.5rem;
+    }
+    
+    .application-form-container h3 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .vacancy-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    
+    .vacancy-tag {
+        align-self: flex-start;
+    }
+    
+    .process-steps {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .process-step {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        text-align: left;
+    }
+    
+    .step-number {
+        width: 60px;
+        height: 60px;
+        font-size: 1.25rem;
+        margin: 0;
+        flex-shrink: 0;
+    }
+    
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .upload-area {
+        padding: 2rem 1rem;
+    }
+    
+    .upload-area i {
+        font-size: 2rem;
+    }
+}
+
+/* Анимации */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.vacancy-card {
+    animation: slideInLeft 0.6s ease forwards;
+    opacity: 0;
+}
+
+.vacancy-card:nth-child(1) { animation-delay: 0.1s; }
+.vacancy-card:nth-child(2) { animation-delay: 0.2s; }
+.vacancy-card:nth-child(3) { animation-delay: 0.3s; }
+.vacancy-card:nth-child(4) { animation-delay: 0.4s; }
+.vacancy-card:nth-child(5) { animation-delay: 0.5s; }

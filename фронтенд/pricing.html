@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тарифы | Траффик-Пульс</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-pulse"></i>
+                    <span>Траффик-Пульс</span>
+                </a>
+                <div class="nav-links">
+                    <a href="features.html">Возможности</a>
+                    <a href="cities.html">Города</a>
+                    <a href="about.html">О проекте</a>
+                    <a href="pricing.html" class="active">Тарифы</a>
+                    <a href="api.html">API для разработчиков</a>
+                    <a href="select-city.html" class="btn-outline">Выбрать город</a>
+                    <a href="login.html" class="btn-primary">Войти</a>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-small">
+        <div class="container">
+            <h1 class="section-title">Тарифные планы</h1>
+            <p class="section-subtitle">Выберите оптимальное решение для мониторинга транспорта</p>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <div class="container">
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Бесплатный</h3>
+                        <div class="price">0 ₽<span>/месяц</span></div>
+                        <p>Для личного использования</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 1 выбранный город</li>
+                        <li><i class="fas fa-check"></i> Базовые карты пробок</li>
+                        <li><i class="fas fa-check"></i> Обновление каждые 5 минут</li>
+                        <li><i class="fas fa-check"></i> Мобильное приложение</li>
+                        <li><i class="fas fa-times"></i> <s>Исторические данные</s></li>
+                        <li><i class="fas fa-times"></i> <s>API доступ</s></li>
+                        <li><i class="fas fa-times"></i> <s>Приоритетная поддержка</s></li>
+                    </ul>
+                    <a href="register.html" class="btn-primary">Начать бесплатно</a>
+                </div>
+
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Самый популярный</div>
+                    <div class="pricing-header">
+                        <h3>Профессиональный</h3>
+                        <div class="price">2 990 ₽<span>/месяц</span></div>
+                        <p>Для малого и среднего бизнеса</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> До 5 городов</li>
+                        <li><i class="fas fa-check"></i> Продвинутая аналитика</li>
+                        <li><i class="fas fa-check"></i> Обновление каждую минуту</li>
+                        <li><i class="fas fa-check"></i> История до 30 дней</li>
+                        <li><i class="fas fa-check"></i> Ограниченный API доступ</li>
+                        <li><i class="fas fa-check"></i> Приоритетная поддержка</li>
+                        <li><i class="fas fa-check"></i> Экспорт данных</li>
+                    </ul>
+                    <a href="register.html" class="btn-primary">Выбрать тариф</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Корпоративный</h3>
+                        <div class="price">9 990 ₽<span>/месяц</span></div>
+                        <p>Для крупных компаний и интеграций</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Неограниченное количество городов</li>
+                        <li><i class="fas fa-check"></i> Полный доступ к API</li>
+                        <li><i class="fas fa-check"></i> Обновление в реальном времени</li>
+                        <li><i class="fas fa-check"></i> История до 1 года</li>
+                        <li><i class="fas fa-check"></i> WebSocket подключение</li>
+                        <li><i class="fas fa-check"></i> Персональный менеджер</li>
+                        <li><i class="fas fa-check"></i> Кастомная интеграция</li>
+                    </ul>
+                    <a href="contact.html" class="btn-primary">Связаться с нами</a>
+                </div>
+            </div>
+
+            <div class="pricing-comparison">
+                <h2 class="section-title">Сравнение тарифов</h2>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Функция</th>
+                            <th>Бесплатный</th>
+                            <th>Профессиональный</th>
+                            <th>Корпоративный</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Количество городов</td>
+                            <td>1</td>
+                            <td>До 5</td>
+                            <td>Неограниченно</td>
+                        </tr>
+                        <tr>
+                            <td>Частота обновления</td>
+                            <td>5 минут</td>
+                            <td>1 минута</td>
+                            <td>Реальное время</td>
+                        </tr>
+                        <tr>
+                            <td>Исторические данные</td>
+                            <td>-</td>
+                            <td>30 дней</td>
+                            <td>1 год</td>
+                        </tr>
+                        <tr>
+                            <td>API доступ</td>
+                            <td>-</td>
+                            <td>10,000 запросов/день</td>
+                            <td>Неограниченно</td>
+                        </tr>
+                        <tr>
+                            <td>Техподдержка</td>
+                            <td>Email</td>
+                            <td>Чат + Email</td>
+                            <td>Персональный менеджер</td>
+                        </tr>
+                        <tr>
+                            <td>Экспорт данных</td>
+                            <td>-</td>
+                            <td>CSV, JSON</td>
+                            <td>CSV, JSON, XML</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">Частые вопросы</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>Можно ли сменить тариф позже?</h3>
+                    <p>Да, вы можете перейти на другой тариф в любой момент. При переходе на более дорогой тариф будет произведен перерасчет пропорционально оставшимся дням.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Есть ли пробный период?</h3>
+                    <p>Да, все платные тарифы доступны для тестирования в течение 14 дней. После окончания пробного периода автоматически включается бесплатный тариф.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Как происходит оплата?</h3>
+                    <p>Оплата производится банковской картой (Visa, MasterCard, МИР) или через СБП. Возможна оплата по счету для юридических лиц.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Можно ли получить скидку?</h3>
+                    <p>При оплате за год предоставляется скидка 20%. Для образовательных учреждений и государственных организаций действуют специальные условия.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-pulse"></i>
+                        <span>Траффик-Пульс</span>
+                    </a>
+                    <p class="footer-description">
+                        Национальная платформа мониторинга транспортных потоков в реальном времени для городов России
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Платформа</h4>
+                    <ul>
+                        <li><a href="features.html">Возможности</a></li>
+                        <li><a href="cities.html">Города</a></li>
+                        <li><a href="demo.html">Демо</a></li>
+                        <li><a href="pricing.html" class="active">Тарифы</a></li>
+                        <li><a href="api.html">API для разработчиков</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="#">Документация</a></li>
+                        <li><a href="#">Блог</a></li>
+                        <li><a href="#">База знаний</a></li>
+                        <li><a href="#">Партнеры</a></li>
+                        <li><a href="#">Вакансии</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="mailto:support@traffic-pulse.ru">support@traffic-pulse.ru</a></li>
+                        <li><a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+                        <li>Москва, ул. Тверская, 7</li>
+                        <li>Пн-Пт: 9:00-18:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Траффик-Пульс. Все права защищены.</p>
+                <div class="footer-links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Условия использования</a>
+                    <a href="#">Карта сайта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API для разработчиков | Траффик-Пульс</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-pulse"></i>
+                    <span>Траффик-Пульс</span>
+                </a>
+                <div class="nav-links">
+                    <a href="features.html">Возможности</a>
+                    <a href="cities.html">Города</a>
+                    <a href="about.html">О проекте</a>
+                    <a href="pricing.html">Тарифы</a>
+                    <a href="api.html" class="active">API для разработчиков</a>
+                    <a href="select-city.html" class="btn-outline">Выбрать город</a>
+                    <a href="login.html" class="btn-primary">Войти</a>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-small">
+        <div class="container">
+            <h1 class="section-title">API для разработчиков</h1>
+            <p class="section-subtitle">Интегрируйте данные о транспортных потоках в ваши приложения</p>
+        </div>
+    </section>
+
+    <section class="api-docs">
+        <div class="container">
+            <div class="api-overview">
+                <div class="api-info">
+                    <h2>REST API для работы с данными</h2>
+                    <p>Наше API предоставляет доступ к данным о транспортных потоках в реальном времени. Поддерживаются все современные форматы данных и протоколы.</p>
+                    
+                    <div class="api-features">
+                        <div class="feature">
+                            <i class="fas fa-bolt"></i>
+                            <h4>Высокая производительность</h4>
+                            <p>Среднее время ответа менее 100 мс</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>Безопасность</h4>
+                            <p>OAuth 2.0 авторизация и SSL шифрование</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-code"></i>
+                            <h4>Подробная документация</h4>
+                            <p>Примеры для всех популярных языков программирования</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-plug"></i>
+                            <h4>WebSocket поддержка</h4>
+                            <p>Работа с данными в реальном времени через WebSocket</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="api-quick-start">
+                    <h3>Быстрый старт</h3>
+                    <div class="code-block">
+                        <pre><code class="javascript">
+// Установите API ключ
+const API_KEY = 'ваш_api_ключ';
+
+// Пример запроса пробок в Москве
+fetch('https://api.traffic-pulse.ru/v1/traffic/moscow', {
+    headers: {
+        'Authorization': `Bearer ${API_KEY}`
+    }
+})
+.then(response => response.json())
+.then(data => {
+    console.log('Текущий уровень пробок:', data.level);
+    console.log('Средняя скорость:', data.avg_speed);
+});
+                        </code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="api-endpoints">
+                <h2>Основные endpoint'ы</h2>
+                
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="url">/v1/traffic/{city}</span>
+                    </div>
+                    <p>Получение текущей информации о пробках в указанном городе.</p>
+                    <div class="params">
+                        <strong>Параметры:</strong>
+                        <ul>
+                            <li><code>city</code> - название города (например, moscow, saint-petersburg)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="url">/v1/transport/{city}</span>
+                    </div>
+                    <p>Информация о движении общественного транспорта.</p>
+                    <div class="params">
+                        <strong>Параметры:</strong>
+                        <ul>
+                            <li><code>type</code> - тип транспорта (bus, tram, metro)</li>
+                            <li><code>route</code> - номер маршрута (опционально)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="url">/v1/incidents/{city}</span>
+                    </div>
+                    <p>Список дорожных инцидентов и ДТП.</p>
+                    <div class="params">
+                        <strong>Параметры:</strong>
+                        <ul>
+                            <li><code>start_date</code> - начало периода</li>
+                            <li><code>end_date</code> - конец периода</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="api-auth">
+                <h2>Аутентификация</h2>
+                <p>Для использования API необходимо получить API ключ в личном кабинете. Все запросы должны содержать заголовок авторизации:</p>
+                <div class="code-block">
+                    <pre><code>
+Authorization: Bearer ваш_api_ключ
+                    </code></pre>
+                </div>
+            </div>
+
+            <div class="api-pricing">
+                <h2>Тарифы API</h2>
+                <p>Доступ к API включен в профессиональный и корпоративный тарифы. Бесплатный тариф предоставляет ограниченный доступ с лимитом 100 запросов в день.</p>
+                <a href="pricing.html" class="btn-primary">Смотреть тарифы</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-pulse"></i>
+                        <span>Траффик-Пульс</span>
+                    </a>
+                    <p class="footer-description">
+                        Национальная платформа мониторинга транспортных потоков в реальном времени для городов России
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Платформа</h4>
+                    <ul>
+                        <li><a href="features.html">Возможности</a></li>
+                        <li><a href="cities.html">Города</a></li>
+                        <li><a href="demo.html">Демо</a></li>
+                        <li><a href="pricing.html">Тарифы</a></li>
+                        <li><a href="api.html" class="active">API для разработчиков</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="#">Документация</a></li>
+                        <li><a href="#">Блог</a></li>
+                        <li><a href="#">База знаний</a></li>
+                        <li><a href="#">Партнеры</a></li>
+                        <li><a href="#">Вакансии</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="mailto:support@traffic-pulse.ru">support@traffic-pulse.ru</a></li>
+                        <li><a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+                        <li>Москва, ул. Тверская, 7</li>
+                        <li>Пн-Пт: 9:00-18:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Траффик-Пульс. Все права защищены.</p>
+                <div class="footer-links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Условия использования</a>
+                    <a href="#">Карта сайта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script src="js/script.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

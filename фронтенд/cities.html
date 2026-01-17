@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Города | Траффик-Пульс РФ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Навигация -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-waves"></i>
+                    <span>Траффик-Пульс</span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html">Главная</a>
+                    <a href="features.html">Возможности</a>
+                    <a href="cities.html" class="active">Города</a>
+                    <a href="about.html">О проекте</a>
+                    <a href="select-city.html" class="btn-outline">Выбрать город</a>
+                    <a href="login.html" class="btn-primary">Войти</a>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Герой-секция -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">85+ городов</span><br>
+                    по всей России
+                </h1>
+                <p class="hero-subtitle">
+                    Единая система мониторинга транспорта для всех регионов страны
+                </p> 
+                <div class="hero-actions">
+                    <a href="#cities-list" class="btn-primary btn-large">
+                        <i class="fas fa-map"></i>
+                        Посмотреть все города
+                    </a>
+                    <a href="select-city.html" class="btn-outline btn-large">
+                        <i class="fas fa-search"></i>
+                        Найти свой город
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основной контент -->
+    <section id="cities-list" class="cities">
+        <div class="container">
+            <h2 class="section-title">Все доступные города</h2>
+            <p class="section-subtitle">Выберите свой город для просмотра подробной информации</p>
+            
+            <div class="cities-search">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="citySearch" placeholder="Начните вводить название города...">
+                </div>
+            </div>
+            
+            <div class="cities-grid">
+                <!-- Москва -->
+                <a href="city-moscow.html" class="city-card">
+                    <i class="fas fa-landmark"></i>
+                    <h4>Москва</h4>
+                    <small>Столица России</small>
+                    <div class="city-stats">
+                        <span><i class="fas fa-car"></i> 1.2 млн</span>
+                        <span><i class="fas fa-users"></i> 150к+</span>
+                    </div>
+                </a>
+                
+                <!-- Санкт-Петербург -->
+                <a href="city-spb.html" class="city-card">
+                    <i class="fas fa-water"></i>
+                    <h4>Санкт-Петербург</h4>
+                    <small>Северная столица</small>
+                    <div class="city-stats">
+                        <span><i class="fas fa-car"></i> 850к</span>
+                        <span><i class="fas fa-users"></i> 85к+</span>
+                    </div>
+                </a>
+                
+                <!-- Екатеринбург -->
+                <a href="city-ekb.html" class="city-card">
+                    <i class="fas fa-mountain"></i>
+                    <h4>Екатеринбург</h4>
+                    <small>Столица Урала</small>
+                    <div class="city-stats">
+                        <span><i class="fas fa-car"></i> 450к</span>
+                        <span><i class="fas fa-users"></i> 45к+</span>
+                    </div>
+                </a>
+                
+                <!-- Казань -->
+                <a href="city-kazan.html" class="city-card">
+                    <i class="fas fa-kaaba"></i>
+                    <h4>Казань</h4>
+                    <small>Столица Татарстана</small>
+                    <div class="city-stats">
+                        <span><i class="fas fa-car"></i> 400к</span>
+                        <span><i class="fas fa-users"></i> 40к+</span>
+                    </div>
+                </a>
+                
+                <!-- Новосибирск -->
+                <a href="city-nsk.html" class="city-card">
+                    <i class="fas fa-snowflake"></i>
+                    <h4>Новосибирск</h4>
+                    <small>Столица Сибири</small>
+                    <div class="city-stats">
+                        <span><i class="fas fa-car"></i> 380к</span>
+                        <span><i class="fas fa-users"></i> 38к+</span>
+                    </div>
+                </a>
+                
+                <!-- Нижний Новгород -->
+                <a href="city-nn.html" class="city-card">
+                    <i class="fas fa-river"></i>
+                    <h4>Нижний Новгород</h4>
+                    <small>Карман России</small>
+                    <div class="city-stats">
+                        <span><i class="fas fa-car"></i> 350к</span>
+                        <span><i class="fas fa-users"></i> 35к+</span>
+                    </div>
+                </a>
+                
+                <!-- Челябинск -->
+                <a href="city-chel.html" class="city-card">
+                    <i class="fas fa-industry"></i>
+                    <h4>Челябинск</h4>
+                    <small>Танкоград</small>
+                    <div class="city-stats">
+                        <span><i class="fas fa-car"></i> 320к</span>
+                        <span><i class="fas fa-users"></i> 32к+</span>
+                    </div>
+                </a>
+                
+                <!-- Самара -->
+                <a href="city-samara.html" class="city-card">
+                    <i class="fas fa-sun"></i>
+                    <h4>Самара</h4>
+                    <small>Волжская жемчужина</small>
+                    <div class="city-stats">
+                        <span><i class="fas fa-car"></i> 300к</span>
+                        <span><i class="fas fa-users"></i> 30к+</span>
+                    </div>
+                </a>
+                
+                <!-- Омск -->
+                <a href="city-omsk.html" class="city-card">
+                    <i class="fas fa-tree"></i>
+                    <h4>Омск</h4>
+                    <small>Город-сад</small>
+                    <div class="city-stats">
+                        <span><i class="fas fa-car"></i> 280к</span>
+                        <span><i class="fas fa-users"></i> 28к+</span>
+                    </div>
+                </a>
+                
+                <!-- Ростов-на-Дону -->
+                <a href="city-rostov.html" class="city-card">
+                    <i class="fas fa-anchor"></i>
+                    <h4>Ростов-на-Дону</h4>
+                    <small>Ворота Кавказа</small>
+                    <div class="city-stats">
+                        <span><i class="fas fa-car"></i> 320к</span>
+                        <span><i class="fas fa-users"></i> 32к+</span>
+                    </div>
+                </a>
+                
+                <!-- Уфа -->
+                <a href="city-ufa.html" class="city-card">
+                    <i class="fas fa-oil-can"></i>
+                    <h4>Уфа</h4>
+                    <small>Столица Башкортостана</small>
+                    <div class="city-stats">
+                        <span><i class="fas fa-car"></i> 290к</span>
+                        <span><i class="fas fa-users"></i> 29к+</span>
+                    </div>
+                </a>
+                
+                <!-- Красноярск -->
+                <a href="city-krasnoyarsk.html" class="city-card">
+                    <i class="fas fa-hiking"></i>
+                    <h4>Красноярск</h4>
+                    <small>Столица Красноярья</small>
+                    <div class="city-stats">
+                        <span><i class="fas fa-car"></i> 270к</span>
+                        <span><i class="fas fa-users"></i> 27к+</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="cities-actions">
+                <button id="loadMoreCities" class="btn-outline">
+                    <i class="fas fa-plus"></i>
+                    Загрузить еще города
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Статистика по регионам -->
+    <section class="features features-light">
+        <div class="container">
+            <h2 class="section-title">Статистика по федеральным округам</h2>
+            <p class="section-subtitle">Обзор транспортной ситуации в разных регионах России</p>
+            
+            <div class="regions-stats">
+                <div class="region-card">
+                    <h3><i class="fas fa-building"></i> Центральный ФО</h3>
+                    <div class="region-info">
+                        <span class="stat-number">25</span>
+                        <span class="stat-label">городов</span>
+                    </div>
+                    <div class="region-info">
+                        <span class="stat-number">2.1млн</span>
+                        <span class="stat-label">транспорта</span>
+                    </div>
+                    <div class="region-traffic">
+                        <span>Средняя загрузка:</span>
+                        <div class="traffic-meter small">
+                            <div class="meter-fill" style="width: 78%"></div>
+                        </div>
+                        <span class="traffic-value">78%</span>
+                    </div>
+                </div>
+                
+                <div class="region-card">
+                    <h3><i class="fas fa-water"></i> Северо-Западный ФО</h3>
+                    <div class="region-info">
+                        <span class="stat-number">18</span>
+                        <span class="stat-label">городов</span>
+                    </div>
+                    <div class="region-info">
+                        <span class="stat-number">950к</span>
+                        <span class="stat-label">транспорта</span>
+                    </div>
+                    <div class="region-traffic">
+                        <span>Средняя загрузка:</span>
+                        <div class="traffic-meter small">
+                            <div class="meter-fill" style="width: 65%"></div>
+                        </div>
+                        <span class="traffic-value">65%</span>
+                    </div>
+                </div>
+                
+                <div class="region-card">
+                    <h3><i class="fas fa-mountain"></i> Приволжский ФО</h3>
+                    <div class="region-info">
+                        <span class="stat-number">22</span>
+                        <span class="stat-label">городов</span>
+                    </div>
+                    <div class="region-info">
+                        <span class="stat-number">1.3млн</span>
+                        <span class="stat-label">транспорта</span>
+                    </div>
+                    <div class="region-traffic">
+                        <span>Средняя загрузка:</span>
+                        <div class="traffic-meter small">
+                            <div class="meter-fill" style="width: 71%"></div>
+                        </div>
+                        <span class="traffic-value">71%</span>
+                    </div>
+                </div>
+                
+                <div class="region-card">
+                    <h3><i class="fas fa-snowflake"></i> Сибирский ФО</h3>
+                    <div class="region-info">
+                        <span class="stat-number">15</span>
+                        <span class="stat-label">городов</span>
+                    </div>
+                    <div class="region-info">
+                        <span class="stat-number">850к</span>
+                        <span class="stat-label">транспорта</span>
+                    </div>
+                    <div class="region-traffic">
+                        <span>Средняя загрузка:</span>
+                        <div class="traffic-meter small">
+                            <div class="meter-fill" style="width: 58%"></div>
+                        </div>
+                        <span class="traffic-value">58%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как подключить город -->
+    <section class="demo">
+        <div class="container">
+            <div class="demo-content">
+                <h2 class="section-title">Как подключить ваш город?</h2>
+                <p class="section-subtitle">Процесс подключения занимает всего 3 шага</p>
+                
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h4>Заявка</h4>
+                        <p>Отправьте заявку на подключение вашего города через форму на сайте</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>Интеграция</h4>
+                        <p>Наши специалисты подключают данные вашего города к системе</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>Запуск</h4>
+                        <p>Город появляется на карте и доступен для всех пользователей</p>
+                    </div>
+                </div>
+                
+                <div class="demo-actions">
+                    <a href="request.html" class="btn-primary">
+                        <i class="fas fa-city"></i>
+                        Подать заявку на подключение
+                    </a>
+                    <a href="mailto:partners@traffic-pulse.ru" class="btn-outline">
+                        <i class="fas fa-envelope"></i>
+                        Стать партнером
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA секция -->
+    <section class="cta">
+        <div class="container"> 
+            <div class="cta-content">
+                <h2>Не нашли свой город?</h2>
+                <p>Подайте заявку на подключение или станьте нашим партнером</p>
+                
+                <div class="cta-actions">
+                    <a href="#" class="btn-primary btn-large">
+                        <i class="fas fa-paper-plane"></i>
+                        Подать заявку
+                    </a>
+                    <a href="#" class="btn-outline btn-large">
+                        <i class="fas fa-hands-helping"></i>
+                        Стать партнером
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-waves"></i>
+                        <span>Траффик-Пульс</span>
+                    </a>
+                    <p class="footer-description">
+                        Национальная платформа мониторинга транспортных потоков в реальном времени для городов России
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Платформа</h4>
+                    <ul>
+                        <li><a href="features.html">Возможности</a></li>
+                        <li><a href="cities.html">Города</a></li>
+                        <li><a href="demo.html">Демо</a></li>
+                        <li><a href="api.html">API для разработчиков</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="#">Документация</a></li>
+                        <li><a href="#">Блог</a></li>
+                        <li><a href="#">База знаний</a></li>
+                        <li><a href="#">Партнеры</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="mailto:support@traffic-pulse.ru">support@traffic-pulse.ru</a></li>
+                        <li><a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+                        <li>Москва, ул. Тверская, 7</li>
+                        <li>Пн-Пт: 9:00-18:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Траффик-Пульс. Все права защищены.</p>
+                <div class="footer-links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Условия использования</a>
+                    <a href="#">Карта сайта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/cities.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

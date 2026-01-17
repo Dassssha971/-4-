@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Демонстрация | Траффик-Пульс РФ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Навигация -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-waves"></i>
+                    <span>Траффик-Пульс</span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html">Главная</a>
+                    <a href="features.html">Возможности</a>
+                    <a href="cities.html">Города</a>
+                    <a href="about.html">О проекте</a>
+                    <a href="select-city.html" class="btn-outline">Выбрать город</a>
+                    <a href="login.html" class="btn-primary">Войти</a>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Герой-секция -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Живая демонстрация</span><br>
+                    платформы
+                </h1>
+                <p class="hero-subtitle">
+                    Управляйте симуляцией транспортных потоков в реальном времени
+                </p> 
+                <div class="hero-actions">
+                    <a href="#demo-player" class="btn-primary btn-large">
+                        <i class="fas fa-play"></i>
+                        Запустить демо
+                    </a>
+                    <a href="features.html" class="btn-outline btn-large">
+                        <i class="fas fa-info-circle"></i>
+                        Подробнее о возможностях
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основная демонстрация -->
+    <section id="demo-player" class="demo demo-main">
+        <div class="container">
+            <div class="demo-content">
+                <h2 class="section-title">Интерактивная карта</h2>
+                <p class="section-subtitle">Управляйте отображением различных типов данных на карте</p>
+                
+                <div class="demo-controls">
+                    <button class="control-btn active" data-layer="traffic">
+                        <i class="fas fa-car"></i> Дорожный трафик
+                    </button>
+                    <button class="control-btn" data-layer="transport">
+                        <i class="fas fa-bus"></i> Общественный транспорт
+                    </button>
+                    <button class="control-btn" data-layer="pedestrian">
+                        <i class="fas fa-walking"></i> Пешеходные потоки
+                    </button>
+                    <button class="control-btn" data-layer="incidents">
+                        <i class="fas fa-exclamation-triangle"></i> Инциденты
+                    </button>
+                </div>
+                
+                <div class="demo-container">
+                    <!-- Карта-демонстрация -->
+                    <div class="demo-map-large">
+                        <div class="map-overlay"></div>
+                        
+                        <!-- Дорожные линии -->
+                        <div class="traffic-flow">
+                            <div class="flow-line flow-1"></div>
+                            <div class="flow-line flow-2"></div>
+                            <div class="flow-line flow-3"></div>
+                            <div class="flow-line flow-4"></div>
+                            <div class="flow-line flow-5"></div>
+                        </div>
+                        
+                        <!-- Маркеры транспорта -->
+                        <div class="transport-markers">
+                            <div class="marker bus" data-route="5"><i class="fas fa-bus"></i></div>
+                            <div class="marker bus" data-route="12"><i class="fas fa-bus"></i></div>
+                            <div class="marker tram" data-route="3"><i class="fas fa-train"></i></div>
+                            <div class="marker subway" data-route="M2"><i class="fas fa-subway"></i></div>
+                            <div class="marker taxi"><i class="fas fa-taxi"></i></div>
+                        </div>
+                        
+                        <!-- Инциденты -->
+                        <div class="incidents">
+                            <div class="incident accident" data-type="ДТП"><i class="fas fa-car-crash"></i></div>
+                            <div class="incident repair" data-type="Ремонт"><i class="fas fa-cone"></i></div>
+                            <div class="incident congestion" data-type="Пробка"><i class="fas fa-traffic-light"></i></div>
+                        </div>
+                        
+                        <!-- Легенда карты -->
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <span class="legend-color traffic-free"></span>
+                                <span>Свободно</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color traffic-medium"></span>
+                                <span>Средняя загрузка</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color traffic-heavy"></span>
+                                <span>Пробки</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Панель управления -->
+                    <div class="demo-control-panel">
+                        <div class="control-section">
+                            <h4><i class="fas fa-sliders-h"></i> Управление симуляцией</h4>
+                            
+                            <div class="control-group">
+                                <label for="simulationSpeed">Скорость симуляции</label>
+                                <div class="slider-container">
+                                    <input type="range" id="simulationSpeed" min="1" max="10" value="5" class="slider">
+                                    <div class="slider-labels">
+                                        <span>Медленно</span>
+                                        <span>Быстро</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="control-group">
+                                <label for="trafficDensity">Плотность трафика</label>
+                                <div class="slider-container">
+                                    <input type="range" id="trafficDensity" min="1" max="100" value="65" class="slider">
+                                    <div class="slider-value" id="densityValue">65%</div>
+                                </div>
+                            </div>
+                            
+                            <div class="control-buttons">
+                                <button class="btn-control" id="playPause">
+                                    <i class="fas fa-play"></i> Запустить
+                                </button>
+                                <button class="btn-control" id="resetDemo">
+                                    <i class="fas fa-redo"></i> Сбросить
+                                </button>
+                                <button class="btn-control" id="addIncident">
+                                    <i class="fas fa-plus"></i> Добавить инцидент
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="control-section">
+                            <h4><i class="fas fa-chart-bar"></i> Статистика в реальном времени</h4>
+                            
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-car"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="vehicleCount">1,245</span>
+                                        <span class="stat-label">Транспортных средств</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-item">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="avgSpeed">42</span>
+                                        <span class="stat-label">Средняя скорость (км/ч)</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-item">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-exclamation-circle"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="incidentCount">3</span>
+                                        <span class="stat-label">Активных инцидентов</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-item">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="delayTime">15</span>
+                                        <span class="stat-label">Средняя задержка (мин)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="control-section">
+                            <h4><i class="fas fa-info-circle"></i> Информация о демо</h4>
+                            <p class="demo-info">
+                                Эта демонстрация показывает, как работает платформа Траффик-Пульс в реальном времени. 
+                                Все данные обновляются каждые 30 секунд и основаны на реальных алгоритмах обработки транспортных потоков.
+                            </p>
+                            <div class="demo-tags">
+                                <span>Реальное время</span>
+                                <span>ИИ-аналитика</span>
+                                <span>Мониторинг</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Видео-демонстрации -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Видео-демонстрации</h2>
+            <p class="section-subtitle">Посмотрите, как платформа работает в разных сценариях</p>
+            
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <i class="fas fa-play-circle"></i>
+                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&h=225&q=80" alt="Городской трафик">
+                    </div>
+                    <div class="video-info">
+                        <h4>Мониторинг городского трафика</h4>
+                        <p>Как система отслеживает и анализирует автомобильные потоки в мегаполисе</p>
+                        <span class="video-duration"><i class="fas fa-clock"></i> 2:45</span>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <i class="fas fa-play-circle"></i>
+                        <img src="https://images.unsplash.com/photo-1539131232431-bf66d6e4e313?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&h=225&q=80" alt="Общественный транспорт">
+                    </div>
+                    <div class="video-info">
+                        <h4>Управление общественным транспортом</h4>
+                        <p>Контроль автобусов, трамваев и маршруток в реальном времени</p>
+                        <span class="video-duration"><i class="fas fa-clock"></i> 3:20</span>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <i class="fas fa-play-circle"></i>
+                        <img src="https://images.unsplash.com/photo-1569336415962-a1bd76165681?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&h=225&q=80" alt="Пешеходные потоки">
+                    </div>
+                    <div class="video-info">
+                        <h4>Анализ пешеходных потоков</h4>
+                        <p>Оптимизация движения людей в транспортных узлах и центрах городов</p>
+                        <span class="video-duration"><i class="fas fa-clock"></i> 2:15</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Сценарии использования -->
+    <section class="demo">
+        <div class="container">
+            <div class="demo-content">
+                <h2 class="section-title">Сценарии использования</h2>
+                <p class="section-subtitle">Как разные организации используют нашу платформу</p>
+                
+                <div class="scenarios">
+                    <div class="scenario-card">
+                        <div class="scenario-icon">
+                            <i class="fas fa-city"></i>
+                        </div>
+                        <h4>Для муниципалитетов</h4>
+                        <p>Оптимизация работы светофоров, планирование ремонтных работ, анализ транспортной нагрузки</p>
+                        <ul class="scenario-features">
+                            <li><i class="fas fa-check"></i> Прогнозирование пробок</li>
+                            <li><i class="fas fa-check"></i> Анализ аварийности</li>
+                            <li><i class="fas fa-check"></i> Планирование инфраструктуры</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="scenario-card">
+                        <div class="scenario-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h4>Для бизнеса</h4>
+                        <p>Логистика и доставка, планирование маршрутов, анализ доступности для клиентов</p>
+                        <ul class="scenario-features">
+                            <li><i class="fas fa-check"></i> Оптимизация доставки</li>
+                            <li><i class="fas fa-check"></i> Расчет времени в пути</li>
+                            <li><i class="fas fa-check"></i> Мониторинг транспорта</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="scenario-card">
+                        <div class="scenario-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Для граждан</h4>
+                        <p>Построение маршрутов, информация о пробках, расписание общественного транспорта</p>
+                        <ul class="scenario-features">
+                            <li><i class="fas fa-check"></i> Поиск оптимального маршрута</li>
+                            <li><i class="fas fa-check"></i> Уведомления о пробках</li>
+                            <li><i class="fas fa-check"></i> Расписание транспорта</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA секция -->
+    <section class="cta">
+        <div class="container"> 
+            <div class="cta-content">
+                <h2>Готовы увидеть больше?</h2>
+                <p>Запросите персонализированную демонстрацию для вашего города или организации</p>
+                
+                <div class="cta-actions">
+                    <a href="request.html" class="btn-primary btn-large">
+                        <i class="fas fa-calendar-check"></i>
+                        Записаться на демо
+                    </a>
+                    <a href="features.html" class="btn-outline btn-large">
+                        <i class="fas fa-list-alt"></i>
+                        Все возможности
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-waves"></i>
+                        <span>Траффик-Пульс</span>
+                    </a>
+                    <p class="footer-description">
+                        Национальная платформа мониторинга транспортных потоков в реальном времени для городов России
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Демо</h4>
+                    <ul>
+                        <li><a href="demo.html" class="active">Интерактивная демонстрация</a></li>
+                        <li><a href="#">Видео-демонстрации</a></li>
+                        <li><a href="#">API Sandbox</a></li>
+                        <li><a href="#">Кейсы использования</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="#">Документация</a></li>
+                        <li><a href="#">Блог</a></li>
+                        <li><a href="#">База знаний</a></li>
+                        <li><a href="#">Партнеры</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="mailto:support@traffic-pulse.ru">support@traffic-pulse.ru</a></li>
+                        <li><a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+                        <li>Москва, ул. Тверская, 7</li>
+                        <li>Пн-Пт: 9:00-18:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Траффик-Пульс. Все права защищены.</p>
+                <div class="footer-links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Условия использования</a>
+                    <a href="#">Карта сайта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Переключение слоев карты
+            const controlBtns = document.querySelectorAll('.control-btn');
+            const flowLines = document.querySelectorAll('.flow-line');
+            const transportMarkers = document.querySelectorAll('.marker');
+            const incidents = document.querySelectorAll('.incident');
+            
+            controlBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Убрать активный класс у всех кнопок
+                    controlBtns.forEach(b => b.classList.remove('active'));
+                    // Добавить активный класс текущей кнопке
+                    this.classList.add('active');
+                    
+                    const layer = this.dataset.layer;
+                    
+                    // Показать/скрыть элементы в зависимости от выбранного слоя
+                    switch(layer) {
+                        case 'traffic':
+                            flowLines.forEach(line => line.style.opacity = '1');
+                            transportMarkers.forEach(marker => marker.style.opacity = '0.3');
+                            incidents.forEach(incident => incident.style.opacity = '0.3');
+                            break;
+                        case 'transport':
+                            flowLines.forEach(line => line.style.opacity = '0.3');
+                            transportMarkers.forEach(marker => marker.style.opacity = '1');
+                            incidents.forEach(incident => incident.style.opacity = '0.3');
+                            break;
+                        case 'pedestrian':
+                            flowLines.forEach(line => line.style.opacity = '0.5');
+                            transportMarkers.forEach(marker => marker.style.opacity = '0.5');
+                            incidents.forEach(incident => incident.style.opacity = '0.3');
+                            break;
+                        case 'incidents':
+                            flowLines.forEach(line => line.style.opacity = '0.3');
+                            transportMarkers.forEach(marker => marker.style.opacity = '0.3');
+                            incidents.forEach(incident => incident.style.opacity = '1');
+                            break;
+                    }
+                });
+            });
+            
+            // Управление слайдерами
+            const densitySlider = document.getElementById('trafficDensity');
+            const densityValue = document.getElementById('densityValue');
+            const speedSlider = document.getElementById('simulationSpeed');
+            
+            densitySlider.addEventListener('input', function() {
+                densityValue.textContent = this.value + '%';
+                
+                // Изменить интенсивность движения на карте
+                const intensity = this.value / 100;
+                flowLines.forEach(line => {
+                    line.style.animationDuration = (20 - intensity * 10) + 's';
+                });
+            });
+            
+            speedSlider.addEventListener('input', function() {
+                const speed = this.value;
+                flowLines.forEach(line => {
+                    line.style.animationDuration = (25 - speed * 2) + 's';
+                });
+            });
+            
+            // Кнопка Play/Pause
+            const playPauseBtn = document.getElementById('playPause');
+            let isPlaying = false;
+            
+            playPauseBtn.addEventListener('click', function() {
+                isPlaying = !isPlaying;
+                
+                if (isPlaying) {
+                    this.innerHTML = '<i class="fas fa-pause"></i> Пауза';
+                    flowLines.forEach(line => {
+                        line.style.animationPlayState = 'running';
+                    });
+                } else {
+                    this.innerHTML = '<i class="fas fa-play"></i> Запустить';
+                    flowLines.forEach(line => {
+                        line.style.animationPlayState = 'paused';
+                    });
+                }
+            });
+            
+            // Кнопка сброса
+            document.getElementById('resetDemo').addEventListener('click', function() {
+                densitySlider.value = 65;
+                densityValue.textContent = '65%';
+                speedSlider.value = 5;
+                
+                flowLines.forEach(line => {
+                    line.style.animationPlayState = 'paused';
+                    line.style.opacity = '1';
+                });
+                
+                isPlaying = false;
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i> Запустить';
+                
+                // Сброс статистики
+                document.getElementById('vehicleCount').textContent = '1,245';
+                document.getElementById('avgSpeed').textContent = '42';
+                document.getElementById('incidentCount').textContent = '3';
+                document.getElementById('delayTime').textContent = '15';
+                
+                controlBtns.forEach((btn, index) => {
+                    if (index === 0) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Добавить инцидент
+            document.getElementById('addIncident').addEventListener('click', function() {
+                const incidentCount = document.getElementById('incidentCount');
+                let count = parseInt(incidentCount.textContent);
+                count++;
+                incidentCount.textContent = count;
+                
+                // Увеличить среднюю задержку
+                const delayTime = document.getElementById('delayTime');
+                let delay = parseInt(delayTime.textContent);
+                delay += 2;
+                delayTime.textContent = delay;
+                
+                // Визуальный эффект
+                this.innerHTML = '<i class="fas fa-check"></i> Добавлено';
+                this.classList.add('success');
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-plus"></i> Добавить инцидент';
+                    this.classList.remove('success');
+                }, 1000);
+            });
+            
+            // Анимация маркеров транспорта
+            function moveTransportMarkers() {
+                transportMarkers.forEach(marker => {
+                    const x = Math.random() * 80 + 10;
+                    const y = Math.random() * 80 + 10;
+                    
+                    marker.style.left = x + '%';
+                    marker.style.top = y + '%';
+                });
+            }
+            
+            // Запустить анимацию транспорта
+            setInterval(moveTransportMarkers, 5000);
+            
+            // Имитация изменения статистики
+            setInterval(() => {
+                if (isPlaying) {
+                    const vehicleCount = document.getElementById('vehicleCount');
+                    let count = parseInt(vehicleCount.textContent.replace(',', ''));
+                    count += Math.floor(Math.random() * 10) - 5;
+                    if (count < 1000) count = 1000;
+                    if (count > 1500) count = 1500;
+                    vehicleCount.textContent = count.toLocaleString();
+                    
+                    const avgSpeed = document.getElementById('avgSpeed');
+                    let speed = parseInt(avgSpeed.textContent);
+                    speed += Math.floor(Math.random() * 3) - 1;
+                    if (speed < 20) speed = 20;
+                    if (speed > 60) speed = 60;
+                    avgSpeed.textContent = speed;
+                }
+            }, 3000);
+        });
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>

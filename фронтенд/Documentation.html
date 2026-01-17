@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Документация | Траффик-Пульс РФ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/docs.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-waves"></i>
+                    <span>Траффик-Пульс</span>
+                </a>
+                <div class="nav-links">
+                    <a href="features.html">Возможности</a>
+                    <a href="cities.html">Города</a>
+                    <a href="about.html">О проекте</a>
+                    <a href="select-city.html" class="btn-outline">Выбрать город</a>
+                    <a href="login.html" class="btn-primary">Войти</a>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero hero-small">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Документация</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Полное руководство по использованию платформы, API и интеграции данных
+                </p>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="docSearch" placeholder="Поиск в документации...">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="docs-main">
+        <div class="container">
+            <div class="docs-container">
+                <aside class="docs-sidebar">
+                    <div class="sidebar-section">
+                        <h3><i class="fas fa-book"></i> Основные разделы</h3>
+                        <ul class="sidebar-nav">
+                            <li><a href="#getting-started"><i class="fas fa-rocket"></i> Начало работы</a></li>
+                            <li><a href="#api-reference"><i class="fas fa-code"></i> Справочник API</a></li>
+                            <li><a href="#data-formats"><i class="fas fa-database"></i> Форматы данных</a></li>
+                            <li><a href="#integration"><i class="fas fa-plug"></i> Интеграция</a></li>
+                            <li><a href="#faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-section">
+                        <h3><i class="fas fa-cogs"></i> Быстрые ссылки</h3>
+                        <ul class="sidebar-nav">
+                            <li><a href="#authentication"><i class="fas fa-key"></i> Аутентификация</a></li>
+                            <li><a href="#rate-limits"><i class="fas fa-tachometer-alt"></i> Лимиты запросов</a></li>
+                            <li><a href="#webhooks"><i class="fas fa-bell"></i> Вебхуки</a></li>
+                            <li><a href="#sdk"><i class="fas fa-toolbox"></i> SDK и библиотеки</a></li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <main class="docs-content">
+                    <section id="getting-started" class="docs-section">
+                        <h2><i class="fas fa-rocket"></i> Начало работы</h2>
+                        <p>Быстрый старт работы с платформой Траффик-Пульс</p>
+                        
+                        <div class="doc-card">
+                            <h3>Регистрация и получение ключа API</h3>
+                            <p>Для начала работы необходимо зарегистрироваться в системе и получить API ключ:</p>
+                            <div class="code-block">
+                                <pre><code># Получение API ключа
+curl -X POST https://api.traffic-pulse.ru/v1/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email": "your@email.com", "password": "your_password"}'</code></pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="api-reference" class="docs-section">
+                        <h2><i class="fas fa-code"></i> Справочник API</h2>
+                        
+                        <div class="endpoint-card">
+                            <div class="endpoint-header">
+                                <span class="method get">GET</span>
+                                <span class="url">/v1/traffic/city/{city_id}</span>
+                            </div>
+                            <p>Получение данных о транспортной ситуации в указанном городе</p>
+                            
+                            <h4>Параметры:</h4>
+                            <table class="params-table">
+                                <tr>
+                                    <th>Параметр</th>
+                                    <th>Тип</th>
+                                    <th>Описание</th>
+                                </tr>
+                                <tr>
+                                    <td><code>city_id</code></td>
+                                    <td>string</td>
+                                    <td>ID города (например: "moscow", "spb")</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-waves"></i>
+                        <span>Траффик-Пульс</span>
+                    </a>
+                    <p class="footer-description">
+                        Национальная платформа мониторинга транспортных потоков в реальном времени для городов России
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Платформа</h4>
+                    <ul>
+                        <li><a href="features.html">Возможности</a></li>
+                        <li><a href="cities.html">Города</a></li>
+                        <li><a href="demo.html">Демо</a></li>
+                        <li><a href="pricing.html">Тарифы</a></li>
+                        <li><a href="api.html">API для разработчиков</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="Documentation.html" class="active">Документация</a></li>
+                        <li><a href="blog.html">Блог</a></li>
+                        <li><a href="knowledge-base.html">База знаний</a></li>
+                        <li><a href="partners.html">Партнеры</a></li>
+                        <li><a href="careers.html">Вакансии</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="mailto:support@traffic-pulse.ru">support@traffic-pulse.ru</a></li>
+                        <li><a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+                        <li>Ставрополь</li>
+                        <li>Пн-Пт: 9:00-18:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Траффик-Пульс. Все права защищены.</p>
+                <div class="footer-links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Условия использования</a>
+                    <a href="#">Карта сайта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/docs.js"></script>
+</body>
+</html>

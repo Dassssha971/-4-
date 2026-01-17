@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>База знаний | Траффик-Пульс РФ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/knowledge-base.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-waves"></i>
+                    <span>Траффик-Пульс</span>
+                </a>
+                <div class="nav-links">
+                    <a href="features.html">Возможности</a>
+                    <a href="cities.html">Города</a>
+                    <a href="about.html">О проекте</a>
+                    <a href="select-city.html" class="btn-outline">Выбрать город</a>
+                    <a href="login.html" class="btn-primary">Войти</a>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero hero-small">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">База знаний</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Ответы на частые вопросы и руководства по использованию платформы
+                </p>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="kbSearch" placeholder="Какой у вас вопрос?">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="knowledge-base">
+        <div class="container">
+            <div class="kb-categories">
+                <div class="kb-category">
+                    <div class="kb-category-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Начало работы</h3>
+                    <p>Регистрация, настройка аккаунта, первые шаги</p>
+                    <ul>
+                        <li><a href="#">Как зарегистрироваться в системе?</a></li>
+                        <li><a href="#">Настройка личного кабинета</a></li>
+                        <li><a href="#">Выбор и настройка города</a></li>
+                    </ul>
+                </div>
+
+                <div class="kb-category">
+                    <div class="kb-category-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Работа с картой</h3>
+                    <p>Инструменты карты, слои, настройки отображения</p>
+                    <ul>
+                        <li><a href="#">Как читать карту пробок?</a></li>
+                        <li><a href="#">Настройка слоев карты</a></li>
+                        <li><a href="#">Работа с маршрутами</a></li>
+                    </ul>
+                </div>
+
+                <div class="kb-category">
+                    <div class="kb-category-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Аналитика и отчеты</h3>
+                    <p>Создание отчетов, анализ данных, экспорт</p>
+                    <ul>
+                        <li><a href="#">Создание пользовательских отчетов</a></li>
+                        <li><a href="#">Анализ исторических данных</a></li>
+                        <li><a href="#">Экспорт данных в Excel/CSV</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="popular-articles">
+                <h2 class="section-title">Популярные статьи</h2>
+                <div class="articles-grid">
+                    <article class="article-card">
+                        <div class="article-badge">Частый вопрос</div>
+                        <h4><a href="#">Как обновляются данные на карте?</a></h4>
+                        <p>Информация о частоте обновления данных и источниках информации</p>
+                        <div class="article-meta">
+                            <span><i class="far fa-eye"></i> 2450 просмотров</span>
+                            <span><i class="far fa-thumbs-up"></i> 98% полезно</span>
+                        </div>
+                    </article>
+
+                    <article class="article-card">
+                        <div class="article-badge">Руководство</div>
+                        <h4><a href="#">Настройка уведомлений о пробках</a></h4>
+                        <p>Как настроить персональные оповещения о пробках на маршруте</p>
+                        <div class="article-meta">
+                            <span><i class="far fa-eye"></i> 1870 просмотров</span>
+                            <span><i class="far fa-thumbs-up"></i> 95% полезно</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <!-- Такой же футер -->
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/knowledge-base.js"></script>
+</body>
+</html>

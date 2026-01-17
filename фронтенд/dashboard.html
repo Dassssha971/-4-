@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет | Траффик-Пульс РФ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Dashboard Styles */
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+            background: var(--light);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: white;
+            border-right: 1px solid var(--gray-light);
+            padding: 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .sidebar-logo i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .sidebar-logo span {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .sidebar-nav {
+            margin-bottom: 2rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            color: var(--gray);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: all var(--transition-fast);
+        }
+
+        .nav-item:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-item i {
+            width: 1.25rem;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-light);
+            margin-top: auto;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            background: var(--light);
+        }
+
+        .user-avatar {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-info h4 {
+            font-size: 0.875rem;
+            margin-bottom: 0.125rem;
+        }
+
+        .user-info p {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .city-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--light);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            cursor: pointer;
+        }
+
+        .city-selector i {
+            color: var(--primary);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--gray);
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            font-size: 0.75rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Dashboard Content */
+        .dashboard-content {
+            padding: 2rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-fast);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.traffic { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        .stat-icon.speed { background: rgba(59, 130, 246, 0.1); color: var(--primary); }
+        .stat-icon.incidents { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .stat-icon.transport { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .stat-trend.up { color: var(--success); }
+        .stat-trend.down { color: var(--danger); }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+
+        /* Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .chart-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chart-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 0.5rem;
+            background: white;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .chart-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+
+        /* Map Preview */
+        .map-preview-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .map-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .map-header h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .map-header p {
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+
+        .map-container {
+            height: 400px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Traffic Lines */
+        .traffic-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+            animation: trafficFlow 20s linear infinite;
+        }
+
+        /* Incidents List */
+        .incidents-list {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            padding: 1.5rem;
+        }
+
+        .incidents-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .incident-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            background: var(--light);
+            margin-bottom: 0.75rem;
+            transition: all var(--transition-fast);
+        }
+
+        .incident-item:hover {
+            background: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .incident-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .incident-icon.accident { background: var(--danger); }
+        .incident-icon.roadwork { background: var(--warning); }
+        .incident-icon.police { background: var(--primary); }
+        .incident-icon.camera { background: var(--success); }
+
+        .incident-details {
+            flex: 1;
+        }
+
+        .incident-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .incident-location {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        .incident-time {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            text-decoration: none;
+            color: var(--dark);
+            transition: all var(--transition-fast);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .action-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .action-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .action-desc {
+            font-size: 0.875rem;
+            color: var(--gray);
+            text-align: center;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                z-index: 1000;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-content {
+                padding: 1rem;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-waves"></i>
+                <span>Траффик-Пульс</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Главная</span>
+                </a>
+                <a href="#" class="nav-item" data-page="map">
+                    <i class="fas fa-map"></i>
+                    <span>Карта трафика</span>
+                </a>
+                <a href="#" class="nav-item" data-page="routes">
+                    <i class="fas fa-route"></i>
+                    <span>Маршруты</span>
+                </a>
+                <a href="#" class="nav-item" data-page="incidents">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Инциденты</span>
+                    <span class="badge">12</span>
+                </a>
+                <a href="#" class="nav-item" data-page="analytics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Аналитика</span>
+                </a>
+                <a href="#" class="nav-item" data-page="transport">
+                    <i class="fas fa-bus"></i>
+                    <span>Транспорт</span>
+                </a>
+                <a href="#" class="nav-item" data-page="alerts">
+                    <i class="fas fa-bell"></i>
+                    <span>Оповещения</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Настройки</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile" id="userProfile">
+                    <div class="user-avatar" id="userAvatar">ИИ</div>
+                    <div class="user-info">
+                        <h4 id="userName">Иван Иванов</h4>
+                        <p id="userRole">Пользователь</p>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Главная панель</h1>
+                </div>
+
+                <div class="city-selector" id="citySelector">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="currentCity">Москва</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+
+                <div class="user-actions">
+                    <button class="notification-btn" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="btn-outline btn-small" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Выйти
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content" id="dashboardContent">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon traffic">
+                                <i class="fas fa-traffic-light"></i>
+                            </div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i>
+                                12%
+                            </div>
+                        </div>
+                        <div class="stat-value">7.2</div>
+                        <div class="stat-label">Уровень пробок (баллов)</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon speed">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <div class="stat-trend down">
+                                <i class="fas fa-arrow-down"></i>
+                                5%
+                            </div>
+                        </div>
+                        <div class="stat-value">42 км/ч</div>
+                        <div class="stat-label">Средняя скорость</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon incidents">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i>
+                                3
+                            </div>
+                        </div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Активных инцидентов</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon transport">
+                                <i class="fas fa-bus"></i>
+                            </div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i>
+                                8%
+                            </div>
+                        </div>
+                        <div class="stat-value">94%</div>
+                        <div class="stat-label">Транспорт по расписанию</div>
+                    </div>
+                </div>
+
+                <!-- Charts and Map -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Загруженность дорог сегодня</h3>
+                            <div class="chart-actions">
+                                <button class="chart-btn active">День</button>
+                                <button class="chart-btn">Неделя</button>
+                                <button class="chart-btn">Месяц</button>
+                            </div>
+                        </div>
+                        <div class="chart-container" id="trafficChart">
+                            <!-- Chart will be inserted here -->
+                            <div style="height: 100%; display: flex; align-items: center; justify-content: center; color: var(--gray);">
+                                График загруженности дорог
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Распределение инцидентов</h3>
+                        </div>
+                        <div class="chart-container" id="incidentsChart">
+                            <!-- Chart will be inserted here -->
+                            <div style="height: 100%; display: flex; align-items: center; justify-content: center; color: var(--gray);">
+                                Круговая диаграмма инцидентов
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Preview -->
+                <div class="map-preview-card">
+                    <div class="map-header">
+                        <h3>Карта трафика в реальном времени</h3>
+                        <p>Москва, обновлено 2 минуты назад</p>
+                    </div>
+                    <div class="map-container" id="mapPreview">
+                        <!-- Traffic lines -->
+                        <div class="traffic-line" style="top: 30%; animation-delay: 0s;"></div>
+                        <div class="traffic-line" style="top: 45%; animation-delay: 5s;"></div>
+                        <div class="traffic-line" style="top: 60%; animation-delay: 10s;"></div>
+                        <div class="traffic-line" style="top: 75%; animation-delay: 15s;"></div>
+                        
+                        <!-- Incident markers -->
+                        <div class="incident-marker" style="top: 35%; left: 40%;" data-type="accident"></div>
+                        <div class="incident-marker" style="top: 50%; left: 60%;" data-type="roadwork"></div>
+                        <div class="incident-marker" style="top: 65%; left: 45%;" data-type="police"></div>
+                        
+                        <!-- Traffic lights -->
+                        <div class="traffic-light-marker" style="top: 40%; left: 50%;"></div>
+                        <div class="traffic-light-marker" style="top: 55%; left: 35%;"></div>
+                    </div>
+                    <div style="padding: 1rem; text-align: center;">
+                        <a href="#" class="btn-primary" id="openMapBtn">
+                            <i class="fas fa-expand"></i>
+                            Открыть полную карту
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <a href="#" class="action-btn" id="planRouteBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-route"></i>
+                        </div>
+                        <div class="action-title">Построить маршрут</div>
+                        <div class="action-desc">Проложите оптимальный путь</div>
+                    </a>
+
+                    <a href="#" class="action-btn" id="reportIncidentBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="action-title">Сообщить об инциденте</div>
+                        <div class="action-desc">Помогите другим водителям</div>
+                    </a>
+
+                    <a href="#" class="action-btn" id="viewCamerasBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="action-title">Камеры наблюдения</div>
+                        <div class="action-desc">Просмотр дорожных камер</div>
+                    </a>
+
+                    <a href="#" class="action-btn" id="downloadDataBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <div class="action-title">Скачать данные</div>
+                        <div class="action-desc">Экспорт статистики</div>
+                    </a>
+                </div>
+
+                <!-- Recent Incidents -->
+                <div class="incidents-list">
+                    <div class="incidents-header">
+                        <h3>Последние инциденты</h3>
+                        <a href="#" class="btn-outline btn-small">Все инциденты</a>
+                    </div>
+
+                    <div class="incident-item">
+                        <div class="incident-icon accident">
+                            <i class="fas fa-car-crash"></i>
+                        </div>
+                        <div class="incident-details">
+                            <div class="incident-title">ДТП на Ленинском проспекте</div>
+                            <div class="incident-location">Ленинский пр-т, 52</div>
+                        </div>
+                        <div class="incident-time">15 мин назад</div>
+                    </div>
+
+                    <div class="incident-item">
+                        <div class="incident-icon roadwork">
+                            <i class="fas fa-road"></i>
+                        </div>
+                        <div class="incident-details">
+                            <div class="incident-title">Ремонт дороги</div>
+                            <div class="incident-location">ул. Тверская, 10-15</div>
+                        </div>
+                        <div class="incident-time">45 мин назад</div>
+                    </div>
+
+                    <div class="incident-item">
+                        <div class="incident-icon police">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="incident-details">
+                            <div class="incident-title">Проверка ГИБДД</div>
+                            <div class="incident-location">МКАД, 65 км</div>
+                        </div>
+                        <div class="incident-time">1 час назад</div>
+                    </div>
+
+                    <div class="incident-item">
+                        <div class="incident-icon camera">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="incident-details">
+                            <div class="incident-title">Камера не работает</div>
+                            <div class="incident-location">Садовое кольцо, 12</div>
+                        </div>
+                        <div class="incident-time">2 часа назад</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Dashboard JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load user data
+            loadUserData();
+            
+            // Mobile menu
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const sidebar = document.getElementById('sidebar');
+            
+            if (mobileMenuBtn && sidebar) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            // City selector
+            const citySelector = document.getElementById('citySelector');
+            if (citySelector) {
+                citySelector.addEventListener('click', function() {
+                    const city = prompt('Введите название города:');
+                    if (city) {
+                        document.getElementById('currentCity').textContent = city;
+                        localStorage.setItem('selectedCity', city);
+                        showNotification(`Город изменен на ${city}`);
+                    }
+                });
+            }
+            
+            // Navigation
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.dataset.page;
+                    
+                    // Remove active class from all items
+                    navItems.forEach(i => i.classList.remove('active'));
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    
+                    // Handle page switching
+                    handlePageChange(page);
+                });
+            });
+            
+            // User profile dropdown
+            const userProfile = document.getElementById('userProfile');
+            if (userProfile) {
+                userProfile.addEventListener('click', function() {
+                    const dropdown = document.createElement('div');
+                    dropdown.className = 'user-dropdown';
+                    dropdown.innerHTML = `
+                        <a href="#" class="dropdown-item"><i class="fas fa-user"></i> Профиль</a>
+                        <a href="#" class="dropdown-item"><i class="fas fa-cog"></i> Настройки</a>
+                        <a href="#" class="dropdown-item"><i class="fas fa-question-circle"></i> Помощь</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item logout"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                    `;
+                    
+                    // Remove existing dropdown
+                    const existing = document.querySelector('.user-dropdown');
+                    if (existing) existing.remove();
+                    
+                    // Position and show dropdown
+                    const rect = userProfile.getBoundingClientRect();
+                    dropdown.style.position = 'fixed';
+                    dropdown.style.top = rect.bottom + 'px';
+                    dropdown.style.left = rect.left + 'px';
+                    dropdown.style.width = rect.width + 'px';
+                    
+                    document.body.appendChild(dropdown);
+                    
+                    // Handle clicks
+                    dropdown.querySelector('.logout').addEventListener('click', function(e) {
+                        e.preventDefault();
+                        logout();
+                    });
+                    
+                    // Close on outside click
+                    setTimeout(() => {
+                        document.addEventListener('click', function closeDropdown(e) {
+                            if (!userProfile.contains(e.target) && !dropdown.contains(e.target)) {
+                                dropdown.remove();
+                                document.removeEventListener('click', closeDropdown);
+                            }
+                        });
+                    }, 0);
+                });
+            }
+            
+            // Notification button
+            const notificationBtn = document.getElementById('notificationBtn');
+            if (notificationBtn) {
+                notificationBtn.addEventListener('click', function() {
+                    showNotifications();
+                });
+            }
+            
+            // Logout button
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', logout);
+            }
+            
+            // Quick actions
+            const quickActionBtns = {
+                planRouteBtn: 'Построение маршрута',
+                reportIncidentBtn: 'Сообщение об инциденте',
+                viewCamerasBtn: 'Просмотр камер',
+                downloadDataBtn: 'Скачивание данных'
+            };
+            
+            Object.keys(quickActionBtns).forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        showNotification(`${quickActionBtns[id]} временно недоступно`);
+                    });
+                }
+            });
+            
+            // Open map button
+            const openMapBtn = document.getElementById('openMapBtn');
+            if (openMapBtn) {
+                openMapBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.location.href = 'map.html';
+                });
+            }
+            
+            // Initialize animations
+            initTrafficAnimations();
+        });
+        
+        function loadUserData() {
+            const userData = JSON.parse(localStorage.getItem('userData')) || {
+                name: 'Иван Иванов',
+                email: 'user@example.com',
+                role: 'Пользователь'
+            };
+            
+            document.getElementById('userName').textContent = userData.name;
+            document.getElementById('userRole').textContent = userData.role;
+            
+            // Create avatar from initials
+            const initials = userData.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('userAvatar').textContent = initials;
+            
+            // Load selected city
+            const savedCity = localStorage.getItem('selectedCity');
+            if (savedCity) {
+                document.getElementById('currentCity').textContent = savedCity;
+            }
+        }
+        
+        function handlePageChange(page) {
+            const content = document.getElementById('dashboardContent');
+            
+            switch(page) {
+                case 'dashboard':
+                    content.innerHTML = getDashboardContent();
+                    break;
+                case 'map':
+                    content.innerHTML = getMapContent();
+                    break;
+                case 'routes':
+                    content.innerHTML = getRoutesContent();
+                    break;
+                case 'incidents':
+                    content.innerHTML = getIncidentsContent();
+                    break;
+                case 'analytics':
+                    content.innerHTML = getAnalyticsContent();
+                    break;
+                case 'transport':
+                    content.innerHTML = getTransportContent();
+                    break;
+                case 'alerts':
+                    content.innerHTML = getAlertsContent();
+                    break;
+                case 'settings':
+                    content.innerHTML = getSettingsContent();
+                    break;
+            }
+            
+            // Update page title
+            document.querySelector('.page-title').textContent = getPageTitle(page);
+            
+            // Close mobile menu on small screens
+            if (window.innerWidth <= 1024) {
+                document.getElementById('sidebar').classList.remove('active');
+            }
+        }
+        
+        function getDashboardContent() {
+            return `
+                <div class="stats-grid">
+                    <!-- Stats cards will be regenerated -->
+                </div>
+                
+                <div class="charts-grid">
+                    <!-- Charts will be regenerated -->
+                </div>
+                
+                <!-- Other dashboard content -->
+            `;
+        }
+        
+        function getPageTitle(page) {
+            const titles = {
+                'dashboard': 'Главная панель',
+                'map': 'Карта трафика',
+                'routes': 'Маршруты',
+                'incidents': 'Инциденты',
+                'analytics': 'Аналитика',
+                'transport': 'Транспорт',
+                'alerts': 'Оповещения',
+                'settings': 'Настройки'
+            };
+            return titles[page] || 'Траффик-Пульс';
+        }
+        
+        function showNotifications() {
+            const notifications = [
+                { id: 1, text: 'Новый инцидент на Ленинском проспекте', time: '5 мин назад', type: 'warning' },
+                { id: 2, text: 'Ремонт дороги завершен на Тверской', time: '1 час назад', type: 'info' },
+                { id: 3, text: 'Обновление данных трафика', time: '2 часа назад', type: 'success' }
+            ];
+            
+            const modal = document.createElement('div');
+            modal.className = 'notifications-modal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Уведомления (3)</h3>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        ${notifications.map(n => `
+                            <div class="notification-item ${n.type}">
+                                <div class="notification-text">${n.text}</div>
+                                <div class="notification-time">${n.time}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-primary" id="markAllReadBtn">Отметить все как прочитанные</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Close modal
+            modal.querySelector('.close-btn').addEventListener('click', () => modal.remove());
+            modal.querySelector('#markAllReadBtn').addEventListener('click', () => {
+                showNotification('Все уведомления прочитаны');
+                modal.remove();
+            });
+            
+            // Close on outside click
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.remove();
+            });
+        }
+        
+        function initTrafficAnimations() {
+            // Add CSS for incident markers
+            const style = document.createElement('style');
+            style.textContent = `
+                .incident-marker {
+                    position: absolute;
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 50%;
+                    transform: translate(-50%, -50%);
+                    animation: pulse 2s infinite;
+                }
+                
+                .incident-marker[data-type="accident"] {
+                    background: var(--danger);
+                    box-shadow: 0 0 10px var(--danger);
+                }
+                
+                .incident-marker[data-type="roadwork"] {
+                    background: var(--warning);
+                    box-shadow: 0 0 10px var(--warning);
+                }
+                
+                .incident-marker[data-type="police"] {
+                    background: var(--primary);
+                    box-shadow: 0 0 10px var(--primary);
+                }
+                
+                .traffic-light-marker {
+                    position: absolute;
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    background: #10b981;
+                    transform: translate(-50%, -50%);
+                    animation: lightBlink 1s infinite;
+                }
+                
+                @keyframes lightBlink {
+                    0%, 100% { opacity: 1; }
+                    50% { opacity: 0.3; }
+                }
+                
+                .notifications-modal {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(0,0,0,0.5);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 2000;
+                }
+                
+                .notifications-modal .modal-content {
+                    background: white;
+                    border-radius: 1rem;
+                    width: 90%;
+                    max-width: 500px;
+                    max-height: 80vh;
+                    overflow: hidden;
+                }
+                
+                .modal-header {
+                    padding: 1.5rem;
+                    border-bottom: 1px solid var(--gray-light);
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+                
+                .modal-header h3 {
+                    margin: 0;
+                }
+                
+                .close-btn {
+                    background: none;
+                    border: none;
+                    font-size: 1.5rem;
+                    cursor: pointer;
+                    color: var(--gray);
+                }
+                
+                .modal-body {
+                    padding: 1.5rem;
+                    max-height: 400px;
+                    overflow-y: auto;
+                }
+                
+                .notification-item {
+                    padding: 1rem;
+                    border-radius: 0.5rem;
+                    margin-bottom: 0.75rem;
+                    border-left: 4px solid var(--gray);
+                }
+                
+                .notification-item.warning {
+                    border-left-color: var(--warning);
+                    background: rgba(245, 158, 11, 0.1);
+                }
+                
+                .notification-item.info {
+                    border-left-color: var(--primary);
+                    background: rgba(59, 130, 246, 0.1);
+                }
+                
+                .notification-item.success {
+                    border-left-color: var(--success);
+                    background: rgba(16, 185, 129, 0.1);
+                }
+                
+                .notification-text {
+                    margin-bottom: 0.25rem;
+                }
+                
+                .notification-time {
+                    font-size: 0.875rem;
+                    color: var(--gray);
+                }
+                
+                .modal-footer {
+                    padding: 1.5rem;
+                    border-top: 1px solid var(--gray-light);
+                    text-align: center;
+                }
+                
+                .user-dropdown {
+                    background: white;
+                    border-radius: 0.5rem;
+                    box-shadow: var(--shadow-lg);
+                    padding: 0.5rem 0;
+                    z-index: 1000;
+                }
+                
+                .dropdown-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.75rem;
+                    padding: 0.75rem 1rem;
+                    color: var(--dark);
+                    text-decoration: none;
+                    transition: background var(--transition-fast);
+                }
+                
+                .dropdown-item:hover {
+                    background: var(--light);
+                }
+                
+                .dropdown-item.logout {
+                    color: var(--danger);
+                }
+                
+                .dropdown-divider {
+                    height: 1px;
+                    background: var(--gray-light);
+                    margin: 0.5rem 0;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <span>${message}</span>
+            `;
+            
+            notification.style.position = 'fixed';
+            notification.style.top = '1rem';
+            notification.style.right = '1rem';
+            notification.style.background = 'white';
+            notification.style.padding = '1rem';
+            notification.style.borderRadius = '0.5rem';
+            notification.style.boxShadow = 'var(--shadow-lg)';
+            notification.style.display = 'flex';
+            notification.style.alignItems = 'center';
+            notification.style.gap = '0.75rem';
+            notification.style.zIndex = '1000';
+            notification.style.animation = 'slideInRight 0.3s ease';
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        function logout() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('userData');
+            showNotification('Вы успешно вышли из системы');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        }
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>

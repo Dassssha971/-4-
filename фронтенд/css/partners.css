@@ -1,0 +1,655 @@
+/* partners.css - Стили для страницы Партнеров */
+
+/* Общие стили */
+.hero-small {
+    padding: 8rem 0 3rem;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(124, 58, 237, 0.05));
+}
+
+.partners {
+    padding: 4rem 0;
+    background: var(--light);
+    min-height: 70vh;
+}
+
+/* Вступление */
+.partners-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 4rem;
+}
+
+.partners-intro h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.partners-intro p {
+    font-size: 1.125rem;
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+/* Категории партнеров */
+.partners-categories {
+    margin-bottom: 4rem;
+}
+
+.category-section {
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 2px solid var(--gray-light);
+}
+
+.category-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.category-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    color: var(--dark);
+    font-size: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid;
+    border-image: linear-gradient(135deg, var(--primary), var(--secondary)) 1;
+}
+
+.category-section h3 i {
+    color: var(--primary);
+    background: rgba(59, 130, 246, 0.1);
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Сетка партнеров */
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.partner-card {
+    background: white;
+    border-radius: 1.25rem;
+    padding: 2rem;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.4s ease;
+    text-align: center;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.partner-card:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.partner-card:hover:before {
+    opacity: 1;
+}
+
+.partner-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary);
+}
+
+/* Логотип партнера */
+.partner-logo {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--light), white);
+    border-radius: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    transition: all 0.3s ease;
+    border: 2px solid var(--gray-light);
+    position: relative;
+    overflow: hidden;
+}
+
+.partner-card:hover .partner-logo {
+    transform: scale(1.1);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-md);
+}
+
+.partner-logo i {
+    font-size: 2.5rem;
+    color: var(--primary);
+    transition: all 0.3s ease;
+}
+
+.partner-card:hover .partner-logo i {
+    color: var(--secondary);
+    transform: rotate(5deg);
+}
+
+/* Логотип в виде изображения */
+.partner-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 1rem;
+}
+
+/* Информация о партнере */
+.partner-card h4 {
+    margin-bottom: 0.75rem;
+    color: var(--dark);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.partner-card p {
+    color: var(--gray);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    flex: 1;
+}
+
+/* Тип партнерства */
+.partner-type {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 0.5rem 1.25rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: auto;
+    transition: all 0.3s ease;
+}
+
+.partner-card:hover .partner-type {
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+    transform: scale(1.05);
+}
+
+.partner-type.strategic {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.partner-type.technology {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.partner-type.data {
+    background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.partner-type.research {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* Станьте партнером */
+.become-partner {
+    background: linear-gradient(135deg, var(--dark), #374151);
+    border-radius: 1.5rem;
+    padding: 3rem;
+    margin-top: 4rem;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.become-partner:before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+    z-index: 1;
+}
+
+.become-partner > * {
+    position: relative;
+    z-index: 2;
+}
+
+.become-partner h2 {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.become-partner p {
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* Преимущества партнерства */
+.partner-benefits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.benefit-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.benefit-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.benefit-card i {
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    width: 70px;
+    height: 70px;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.benefit-card:hover i {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.benefit-card h4 {
+    color: white;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+}
+
+.benefit-card p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Форма партнерства */
+.partner-form-container {
+    max-width: 800px;
+    margin: 4rem auto 0;
+    background: white;
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-xl);
+}
+
+.partner-form-container h3 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--dark);
+    font-size: 1.75rem;
+}
+
+.partner-form {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--gray-light);
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.partner-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.partner-type-option {
+    position: relative;
+}
+
+.partner-type-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.partner-type-label {
+    display: block;
+    padding: 1rem;
+    background: var(--light);
+    border: 2px solid var(--gray-light);
+    border-radius: 0.75rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.partner-type-option input:checked + .partner-type-label {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.partner-type-option:hover .partner-type-label {
+    border-color: var(--primary);
+}
+
+.form-submit {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.form-submit .btn-primary {
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Статистика партнерства */
+.partners-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin: 4rem 0;
+    padding: 2.5rem;
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-lg);
+}
+
+.partner-stat {
+    text-align: center;
+}
+
+.partner-stat .stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.partner-stat .stat-label {
+    color: var(--gray);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Логотипы партнеров слайдер */
+.partners-slider {
+    margin: 4rem 0;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 0;
+}
+
+.partners-track {
+    display: flex;
+    gap: 3rem;
+    animation: slide 30s linear infinite;
+}
+
+.partner-slide {
+    flex: 0 0 auto;
+    width: 150px;
+    height: 80px;
+    background: white;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--gray-light);
+    transition: all 0.3s ease;
+}
+
+.partner-slide:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary);
+}
+
+.partner-slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+@keyframes slide {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(calc(-150px * 10 - 3rem * 10));
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .partners-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+}
+
+@media (max-width: 992px) {
+    .partners {
+        padding: 3rem 0;
+    }
+    
+    .partners-intro h2 {
+        font-size: 2rem;
+    }
+    
+    .partner-benefits {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .partners-stats {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-small {
+        padding: 6rem 0 2rem;
+    }
+    
+    .partners-intro {
+        margin-bottom: 3rem;
+    }
+    
+    .partners-intro p {
+        font-size: 1rem;
+    }
+    
+    .category-section h3 {
+        font-size: 1.25rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    
+    .category-section h3 i {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .partner-card {
+        padding: 1.5rem;
+    }
+    
+    .partner-logo {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .partner-logo i {
+        font-size: 2rem;
+    }
+    
+    .become-partner {
+        padding: 2rem;
+    }
+    
+    .become-partner h2 {
+        font-size: 1.5rem;
+    }
+    
+    .partner-benefits {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .partner-form-container {
+        padding: 1.5rem;
+    }
+    
+    .partner-form-container h3 {
+        font-size: 1.5rem;
+    }
+    
+    .partners-stats {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .partners-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .partner-types {
+        grid-template-columns: 1fr;
+    }
+    
+    .partner-stat .stat-number {
+        font-size: 2rem;
+    }
+    
+    .partner-slide {
+        width: 120px;
+        height: 60px;
+        padding: 1rem;
+    }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.partner-card {
+    animation: fadeIn 0.6s ease forwards;
+    opacity: 0;
+}
+
+.partner-card:nth-child(1) { animation-delay: 0.1s; }
+.partner-card:nth-child(2) { animation-delay: 0.2s; }
+.partner-card:nth-child(3) { animation-delay: 0.3s; }
+.partner-card:nth-child(4) { animation-delay: 0.4s; }
+.partner-card:nth-child(5) { animation-delay: 0.5s; }
+.partner-card:nth-child(6) { animation-delay: 0.6s; }

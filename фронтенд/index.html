@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Траффик-Пульс РФ | Мониторинг транспорта</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="authButtons">
+    <button onclick="showLogin()">Login</button>
+    <button onclick="showRegister()">Register</button>
+</div>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-waves"></i>
+                    <span>Траффик-Пульс</span>
+                </a>
+                <div class="nav-links">
+                    <a href="features.html">Возможности</a>
+                    <a href="cities.html">Города</a>
+                    <a href="about.html">О проекте</a>
+                    <a href="select-city.html" class="btn-outline">Выбрать город</a>
+                    <a href="login.html" class="btn-primary">Войти</a>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Живое дыхание</span><br>
+                    вашего города
+                </h1>
+                <p class="hero-subtitle">
+                    Единая платформа мониторинга транспортных потоков 
+                    в реальном времени для всех городов России
+                </p> 
+                <div class="hero-actions">
+                    <a href="select-city.html" class="btn-primary btn-large">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Выбрать город
+                    </a>
+                    <a href="demo.html" class="btn-outline btn-large">
+                        <i class="fas fa-play-circle"></i>
+                        Смотреть демо
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Animated Map Preview -->
+            <div class="hero-map">
+                <div class="map-container">
+                    <div class="map-overlay"></div>
+                    <div class="traffic-line line-1"></div>
+                    <div class="traffic-line line-2"></div>
+                    <div class="traffic-line line-3"></div>
+                    <div class="traffic-line line-4"></div>
+  
+                    <div class="city-dot moscow" data-city="Москва">
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <div class="city-dot spb" data-city="СПб"></div>
+                    <div class="city-dot ekb" data-city="Екб"></div>
+                    <div class="city-dot kazan" data-city="Казань"></div>
+                    <div class="traffic-info">
+                        <div class="traffic-item">
+                            <span class="traffic-level low"></span>    
+                            <span>Свободно</span> 
+                        </div>
+                        <div class="traffic-item">
+                            <span class="traffic-medium"></span>
+                            <span>Средняя</span>
+                        </div>
+                        <div class="traffic-item">
+                            <span class="traffic-high"></span>
+                            <span>Пробки</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Stats -->
+        <div class="floating-stats">
+            <div class="stat">
+                <i class="fas fa-city"></i>
+                <div>
+                    <span class="stat-number">85+</span>
+                    <span class="stat-label">Городов</span>
+                </div>
+            </div> 
+            <div class="stat">
+                <i class="fas fa-car"></i>
+                <div>
+                    <span class="stat-number">2.5млн+</span>
+                    <span class="stat-label">Транспорта</span>
+                </div>
+            </div>
+            <div class="stat">
+                <i class="fas fa-users"></i>
+                <div>
+                    <span class="stat-number">500к+</span>
+                    <span class="stat-label">Пользователей</span>
+                </div>
+            </div>
+            <div class="stat">
+                <i class="fas fa-sync-alt"></i>
+                <div>
+                    <span class="stat-number">&lt;1мин</span>
+                    <span class="stat-label">Обновление</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Возможности платформы</h2>
+            <p class="section-subtitle">Все инструменты для анализа и оптимизации транспортных потоков</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-traffic-light"></i>
+                    </div>
+                    <h3>Пробки в реальном времени</h3>
+                    <p>Точные данные о загруженности дорог с обновлением каждые 30 секунд</p>
+                    <div class="feature-tags">
+                        <span>Яндекс.Карты</span>
+                        <span>2ГИС</span>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <h3>Общественный транспорт</h3>
+                    <p>Отслеживание автобусов, троллейбусов, трамваев и метро</p>
+                    <div class="feature-tags">
+                        <span>GPS</span>
+                        <span>Расписание</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3>Пешеходные потоки</h3>
+                    <p>Анализ движения людей в центрах городов и транспортных узлах</p>
+                    <div class="feature-tags">
+                        <span>Камеры</span>
+                        <span>Сенсоры</span>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Прогнозная аналитика</h3>
+                    <p>Предсказание пробок на основе ИИ и исторических данных</p>
+                    <div class="feature-tags">
+                        <span>ИИ</span>
+                        <span>Аналитика</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-exclamation-triangle"></i> 
+                    </div>
+                    <h3>Инциденты и ДТП</h3>
+                    <p>Мгновенное оповещение о дорожных происшествиях</p>
+                    <div class="feature-tags">
+                        <span>Мониторинг</span>
+                        <span>Оповещения</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Все города РФ</h3>
+                    <p>Единая система для мониторинга транспорта по всей стране</p>
+                    <div class="feature-tags">
+                        <span>85+ городов</span>
+                        <span>Единый стандарт</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cities Section -->
+    <section id="cities" class="cities">
+        <div class="container">
+            <h2 class="section-title">Выберите ваш город</h2>
+            <p class="section-subtitle">Платформа адаптируется под выбранный регион</p>
+            
+            <div class="cities-search">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="citySearch" placeholder="Начните вводить название города...">
+                </div>
+            </div>
+            
+            <div class="cities-grid">
+                <!-- Cities will be loaded from JS -->
+            </div>
+            
+            <div class="cities-actions">
+                <a href="select-city.html" class="btn-primary">
+                    <i class="fas fa-map"></i>
+                    Подробный выбор города
+                </a>
+            </div>
+        </div>
+    </section>
+    <section id="demo" class="demo">
+        <div class="container">
+            <div class="demo-content">
+                <h2 class="section-title">Живая демонстрация</h2>
+                <p class="section-subtitle">Управляйте симуляцией транспортных потоков в реальном времени</p>
+                
+                <div class="demo-controls">
+                    <button class="control-btn active" data-view="traffic">
+                        <i class="fas fa-car"></i> Пробки
+                    </button>
+                    <button class="control-btn" data-view="transport">
+                        <i class="fas fa-bus"></i> Транспорт
+                    </button>
+                    <button class="control-btn" data-view="pedestrian">
+                        <i class="fas fa-walking"></i> Пешеходы
+                    </button>
+                </div>
+                
+                <div class="demo-container">
+                    <div class="demo-map" id="demoMap">
+                        <!-- Map will be loaded here -->
+                    </div>
+                    
+                    <div class="demo-stats">
+                        <div class="stat-card">
+                            <h4>Текущая загрузка</h4>
+                            <div class="traffic-meter">
+                                <div class="meter-fill" style="width: 65%"></div>
+                            </div>
+                            <span class="stat-value">65%</span>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <h4>Средняя скорость</h4>
+                            <div class="speedometer">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span class="stat-value">42 км/ч</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <h4>Активных инцидентов</h4>
+                            <div class="incidents-count">
+                                <span class="stat-badge">12</span>
+                                <span class="stat-label">на карте</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container"> 
+            <div class="cta-content">
+                <h2>Начните использовать прямо сейчас</h2>
+                <p>Присоединяйтесь к 500,000+ пользователей, которые уже экономят время в пути</p>
+                
+                <div class="cta-actions">
+                    <a href="register.html" class="btn-primary btn-large">
+                        <i class="fas fa-user-plus"></i>
+                        Зарегистрироваться бесплатно
+                    </a>
+                    <a href="login.html" class="btn-outline btn-large">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Войти в аккаунт
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-waves"></i>
+                        <span>Траффик-Пульс</span>
+                    </a>
+                    <p class="footer-description">
+                        Национальная платформа мониторинга транспортных потоков в реальном времени для городов России
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Платформа</h4>
+                    <ul>
+                        <li><a href="features.html">Возможности</a></li>
+                        <li><a href="cities.html">Города</a></li>
+                        <li><a href="demo.html">Демо</a></li>
+                        <li><a href="pricing.html">Тарифы</a></li>
+                        <li><a href="api.html">API для разработчиков</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="Documentation.html">Документация</a></li>
+                        <li><a href="blog.html">Блог</a></li>
+                        <li><a href="knowledge-base.html">База знаний</a></li>
+                        <li><a href="partners.html">Партнеры</a></li>
+                        <li><a href="careers.html">Вакансии</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="mailto:support@traffic-pulse.ru">support@traffic-pulse.ru</a></li>
+                        <li><a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+                        <li>Cтаврополь</li>
+                        <li>Пн-Пт: 9:00-18:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Траффик-Пульс. Все права защищены.</p>
+                <div class="footer-links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Условия использования</a>
+                    <a href="#">Карта сайта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | Траффик-Пульс РФ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Admin Panel Styles */
+        .admin-dashboard {
+            display: flex;
+            min-height: 100vh;
+            background: var(--light);
+        }
+
+        /* Admin Sidebar */
+        .admin-sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+            color: white;
+            padding: 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-logo i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .admin-logo span {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .admin-nav {
+            margin-bottom: 2rem;
+        }
+
+        .admin-nav-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+        }
+
+        .admin-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-bottom: 0.25rem;
+            transition: all var(--transition-fast);
+        }
+
+        .admin-nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .admin-nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .admin-nav-item i {
+            width: 1.25rem;
+            text-align: center;
+        }
+
+        .admin-nav-badge {
+            margin-left: auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.125rem 0.5rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+        }
+
+        /* Main Content */
+        .admin-main {
+            flex: 1;
+            margin-left: 280px;
+        }
+
+        .admin-topbar {
+            background: white;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .admin-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .admin-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .search-input {
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 0.5rem;
+            width: 300px;
+            font-size: 0.875rem;
+        }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .admin-avatar {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Admin Content */
+        .admin-content {
+            padding: 2rem;
+        }
+
+        /* Stats Overview */
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .admin-stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--primary);
+        }
+
+        .admin-stat-card.users { border-color: var(--primary); }
+        .admin-stat-card.cities { border-color: var(--success); }
+        .admin-stat-card.incidents { border-color: var(--warning); }
+        .admin-stat-card.reports { border-color: var(--danger); }
+
+        .admin-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .admin-stat-label {
+            color: var(--gray);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-stat-change {
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .admin-stat-change.positive { color: var(--success); }
+        .admin-stat-change.negative { color: var(--danger); }
+
+        /* Tables */
+        .admin-table-container {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .admin-table-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-table-header h3 {
+            margin: 0;
+        }
+
+        .table-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .table-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 0.5rem;
+            background: white;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .table-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th {
+            text-align: left;
+            padding: 1rem 1.5rem;
+            background: var(--light);
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .admin-table td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .admin-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .admin-table tr:hover {
+            background: var(--light);
+        }
+
+        .user-avatar-small {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-badge.active { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .status-badge.pending { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .status-badge.inactive { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        .status-badge.banned { background: rgba(107, 114, 128, 0.1); color: var(--gray); }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--gray-light);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .action-btn.edit:hover { background: rgba(59, 130, 246, 0.1); }
+        .action-btn.delete:hover { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        .action-btn.block:hover { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+
+        /* Charts */
+        .admin-charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .admin-charts {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .chart-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-header h3 {
+            margin: 0;
+        }
+
+        .chart-container {
+            height: 300px;
+        }
+
+        /* Forms */
+        .admin-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Modal */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        /* Pagination */
+        .admin-pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1.5rem;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .page-btn {
+            width: 2.5rem;
+            height: 2.5rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 0.5rem;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .page-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .page-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .page-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Mobile Menu */
+        .admin-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .admin-sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                z-index: 1000;
+            }
+
+            .admin-sidebar.active {
+                transform: translateX(0);
+            }
+
+            .admin-main {
+                margin-left: 0;
+            }
+
+            .admin-menu-toggle {
+                display: block;
+            }
+
+            .search-input {
+                width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .admin-content {
+                padding: 1rem;
+            }
+
+            .admin-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .admin-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .search-input {
+                width: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .table-controls {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-dashboard">
+        <!-- Admin Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="admin-logo">
+                <i class="fas fa-waves"></i>
+                <span>Траффик-Пульс</span>
+                <span style="margin-left: auto; font-size: 0.75rem; color: var(--primary);">ADMIN</span>
+            </div>
+
+            <nav class="admin-nav">
+                <div class="admin-nav-title">Главное</div>
+                <a href="#" class="admin-nav-item active" data-page="overview">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Обзор</span>
+                </a>
+
+                <div class="admin-nav-title">Управление</div>
+                <a href="#" class="admin-nav-item" data-page="users">
+                    <i class="fas fa-users"></i>
+                    <span>Пользователи</span>
+                    <span class="admin-nav-badge">1,254</span>
+                </a>
+                <a href="#" class="admin-nav-item" data-page="cities">
+                    <i class="fas fa-city"></i>
+                    <span>Города</span>
+                    <span class="admin-nav-badge">85</span>
+                </a>
+                <a href="#" class="admin-nav-item" data-page="incidents">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Инциденты</span>
+                    <span class="admin-nav-badge">48</span>
+                </a>
+                <a href="#" class="admin-nav-item" data-page="reports">
+                    <i class="fas fa-flag"></i>
+                    <span>Жалобы</span>
+                    <span class="admin-nav-badge">12</span>
+                </a>
+
+                <div class="admin-nav-title">Контент</div>
+                <a href="#" class="admin-nav-item" data-page="news">
+                    <i class="fas fa-newspaper"></i>
+                    <span>Новости</span>
+                </a>
+                <a href="#" class="admin-nav-item" data-page="pages">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Страницы</span>
+                </a>
+
+                <div class="admin-nav-title">Настройки</div>
+                <a href="#" class="admin-nav-item" data-page="api">
+                    <i class="fas fa-code"></i>
+                    <span>API</span>
+                </a>
+                <a href="#" class="admin-nav-item" data-page="system">
+                    <i class="fas fa-server"></i>
+                    <span>Система</span>
+                </a>
+                <a href="#" class="admin-nav-item" data-page="logs">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Логи</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="adminAvatar">АД</div>
+                    <div class="user-info">
+                        <h4>Администратор</h4>
+                        <p>Системный доступ</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Top Bar -->
+            <div class="admin-topbar">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button class="admin-menu-toggle" id="adminMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="admin-title" id="adminPageTitle">Обзор системы</h1>
+                </div>
+
+                <div class="admin-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="search-input" placeholder="Поиск..." id="adminSearch">
+                    </div>
+
+                    <div class="admin-user">
+                        <div class="admin-avatar">АД</div>
+                        <div>
+                            <div style="font-weight: 600;">Администратор</div>
+                            <div style="font-size: 0.875rem; color: var(--gray);">admin@traffic-pulse.ru</div>
+                        </div>
+                        <button class="btn-outline btn-small" id="adminLogoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Content -->
+            <div class="admin-content" id="adminContent">
+                <!-- Overview Page (Default) -->
+                <div class="admin-page active" id="overviewPage">
+                    <!-- Stats -->
+                    <div class="admin-stats">
+                        <div class="admin-stat-card users">
+                            <div class="admin-stat-value">1,254</div>
+                            <div class="admin-stat-label">Пользователей</div>
+                            <div class="admin-stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                +12% за месяц
+                            </div>
+                        </div>
+
+                        <div class="admin-stat-card cities">
+                            <div class="admin-stat-value">85</div>
+                            <div class="admin-stat-label">Городов</div>
+                            <div class="admin-stat-change positive">
+                                <i class="fas fa-plus"></i>
+                                +3 новых
+                            </div>
+                        </div>
+
+                        <div class="admin-stat-card incidents">
+                            <div class="admin-stat-value">2,847</div>
+                            <div class="admin-stat-label">Инцидентов</div>
+                            <div class="admin-stat-change negative">
+                                <i class="fas fa-arrow-down"></i>
+                                -8% за неделю
+                            </div>
+                        </div>
+
+                        <div class="admin-stat-card reports">
+                            <div class="admin-stat-value">94%</div>
+                            <div class="admin-stat-label">Время работы</div>
+                            <div class="admin-stat-change positive">
+                                <i class="fas fa-check"></i>
+                                Система стабильна
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts -->
+                    <div class="admin-charts">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Активность пользователей</h3>
+                            </div>
+                            <div class="chart-container">
+                                <div style="height: 100%; display: flex; align-items: center; justify-content: center; color: var(--gray);">
+                                    График активности
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Трафик по городам</h3>
+                            </div>
+                            <div class="chart-container">
+                                <div style="height: 100%; display: flex; align-items: center; justify-content: center; color: var(--gray);">
+                                    Круговая диаграмма
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="admin-table-container">
+                        <div class="admin-table-header">
+                            <h3>Последняя активность</h3>
+                            <div class="table-controls">
+                                <button class="table-btn active">Сегодня</button>
+                                <button class="table-btn">Неделя</button>
+                                <button class="table-btn">Месяц</button>
+                            </div>
+                        </div>
+
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Время</th>
+                                    <th>Пользователь</th>
+                                    <th>Действие</th>
+                                    <th>Детали</th>
+                                    <th>IP</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>15:30</td>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <div class="user-avatar-small">ИИ</div>
+                                            <span>Иван Иванов</span>
+                                        </div>
+                                    </td>
+                                    <td>Вход в систему</td>
+                                    <td>Успешно</td>
+                                    <td>192.168.1.1</td>
+                                </tr>
+                                <tr>
+                                    <td>15:25</td>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <div class="user-avatar-small">ПП</div>
+                                            <span>Петр Петров</span>
+                                        </div>
+                                    </td>
+                                    <td>Отчет об инциденте</td>
+                                    <td>ДТП на Ленинском</td>
+                                    <td>192.168.1.2</td>
+                                </tr>
+                                <tr>
+                                    <td>15:20</td>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <div class="user-avatar-small">СС</div>
+                                            <span>Система</span>
+                                        </div>
+                                    </td>
+                                    <td>Обновление данных</td>
+                                    <td>Яндекс.Карты API</td>
+                                    <td>Системный</td>
+                                </tr>
+                                <tr>
+                                    <td>15:15</td>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <div class="user-avatar-small">АД</div>
+                                            <span>Администратор</span>
+                                        </div>
+                                    </td>
+                                    <td>Изменение настроек</td>
+                                    <td>Город Москва</td>
+                                    <td>192.168.1.100</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Users Management Page -->
+                <div class="admin-page" id="usersPage" style="display: none;">
+                    <div class="admin-table-container">
+                        <div class="admin-table-header">
+                            <h3>Управление пользователями</h3>
+                            <div class="table-controls">
+                                <button class="btn-primary" id="addUserBtn">
+                                    <i class="fas fa-user-plus"></i>
+                                    Добавить пользователя
+                                </button>
+                            </div>
+                        </div>
+
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Пользователь</th>
+                                    <th>Email</th>
+                                    <th>Роль</th>
+                                    <th>Статус</th>
+                                    <th>Регистрация</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- Users will be loaded dynamically -->
+                            </tbody>
+                        </table>
+
+                        <div class="admin-pagination" id="usersPagination">
+                            <!-- Pagination will be generated -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cities Management Page -->
+                <div class="admin-page" id="citiesPage" style="display: none;">
+                    <div class="admin-table-container">
+                        <div class="admin-table-header">
+                            <h3>Управление городами</h3>
+                            <div class="table-controls">
+                                <button class="btn-primary" id="addCityBtn">
+                                    <i class="fas fa-plus-circle"></i>
+                                    Добавить город
+                                </button>
+                            </div>
+                        </div>
+
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Город</th>
+                                    <th>Регион</th>
+                                    <th>Население</th>
+                                    <th>Данные API</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="citiesTableBody">
+                                <!-- Cities will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Incidents Management Page -->
+                <div class="admin-page" id="incidentsPage" style="display: none;">
+                    <div class="admin-table-container">
+                        <div class="admin-table-header">
+                            <h3>Управление инцидентами</h3>
+                            <div class="table-controls">
+                                <button class="table-btn active">Все</button>
+                                <button class="table-btn">На проверке</button>
+                                <button class="table-btn">Подтвержденные</button>
+                            </div>
+                        </div>
+
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Тип</th>
+                                    <th>Описание</th>
+                                    <th>Город</th>
+                                    <th>Время</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="incidentsTableBody">
+                                <!-- Incidents will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reports Management Page -->
+                <div class="admin-page" id="reportsPage" style="display: none;">
+                    <div class="admin-table-container">
+                        <div class="admin-table-header">
+                            <h3>Жалобы пользователей</h3>
+                        </div>
+
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Пользователь</th>
+                                    <th>Тип жалобы</th>
+                                    <th>Описание</th>
+                                    <th>Дата</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportsTableBody">
+                                <!-- Reports will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="admin-modal" id="addUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Добавить пользователя</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addUserForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">ФИО *</label>
+                            <input type="text" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-input" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Роль *</label>
+                            <select class="form-input" required>
+                                <option value="user">Пользователь</option>
+                                <option value="analyst">Аналитик</option>
+                                <option value="moderator">Модератор</option>
+                                <option value="admin">Администратор</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Город</label>
+                            <select class="form-input">
+                                <option value="">Выберите город</option>
+                                <option value="moscow">Москва</option>
+                                <option value="spb">Санкт-Петербург</option>
+                                <option value="kazan">Казань</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Пароль *</label>
+                        <input type="password" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Подтверждение пароля *</label>
+                        <input type="password" class="form-input" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="cancelAddUser">Отмена</button>
+                <button class="btn-primary" id="saveUserBtn">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-modal" id="editUserModal">
+        <div class="modal-content">
+            <!-- Similar structure to add user -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Admin Panel JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('adminMenuToggle');
+            const sidebar = document.getElementById('adminSidebar');
+            
+            if (menuToggle && sidebar) {
+                menuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            // Navigation
+            const navItems = document.querySelectorAll('.admin-nav-item');
+            const pages = document.querySelectorAll('.admin-page');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all items
+                    navItems.forEach(i => i.classList.remove('active'));
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    
+                    // Get page name
+                    const pageName = this.dataset.page;
+                    
+                    // Hide all pages
+                    pages.forEach(page => {
+                        page.style.display = 'none';
+                        page.classList.remove('active');
+                    });
+                    
+                    // Show selected page
+                    const targetPage = document.getElementById(pageName + 'Page');
+                    if (targetPage) {
+                        targetPage.style.display = 'block';
+                        targetPage.classList.add('active');
+                        
+                        // Update page title
+                        document.getElementById('adminPageTitle').textContent = 
+                            this.querySelector('span').textContent;
+                        
+                        // Load page data
+                        loadPageData(pageName);
+                    }
+                });
+            });
+            
+            // Search functionality
+            const searchInput = document.getElementById('adminSearch');
+            if (searchInput) {
+                searchInput.addEventListener('input', function(e) {
+                    const searchTerm = e.target.value.toLowerCase();
+                    const activePage = document.querySelector('.admin-page.active');
+                    
+                    if (activePage) {
+                        searchInPage(activePage.id, searchTerm);
+                    }
+                });
+            }
+            
+            // Modal handling
+            const modals = document.querySelectorAll('.admin-modal');
+            const closeButtons = document.querySelectorAll('.close-btn, .btn-outline');
+            
+            // Open add user modal
+            const addUserBtn = document.getElementById('addUserBtn');
+            const addUserModal = document.getElementById('addUserModal');
+            
+            if (addUserBtn && addUserModal) {
+                addUserBtn.addEventListener('click', function() {
+                    addUserModal.classList.add('active');
+                });
+            }
+            
+            // Close modals
+            closeButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    modals.forEach(modal => modal.classList.remove('active'));
+                });
+            });
+            
+            // Save user
+            const saveUserBtn = document.getElementById('saveUserBtn');
+            if (saveUserBtn) {
+                saveUserBtn.addEventListener('click', function() {
+                    // Here would be API call to save user
+                    showNotification('Пользователь успешно добавлен');
+                    addUserModal.classList.remove('active');
+                    loadUsers(); // Refresh users list
+                });
+            }
+            
+            // Logout
+            const logoutBtn = document.getElementById('adminLogoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function() {
+                    localStorage.removeItem('authToken');
+                    localStorage.removeItem('userData');
+                    window.location.href = 'index.html';
+                });
+            }
+            
+            // Initialize data
+            loadUsers();
+            loadCities();
+            loadIncidents();
+            loadReports();
+            
+            // Add city button
+            const addCityBtn = document.getElementById('addCityBtn');
+            if (addCityBtn) {
+                addCityBtn.addEventListener('click', function() {
+                    const cityName = prompt('Введите название нового города:');
+                    if (cityName) {
+                        showNotification(`Город "${cityName}" добавлен`);
+                        loadCities(); // Refresh cities list
+                    }
+                });
+            }
+        });
+        
+        // Load users data
+        function loadUsers() {
+            const users = [
+                { id: 1, name: 'Иван Иванов', email: 'ivan@example.com', role: 'Администратор', status: 'active', date: '2024-01-15' },
+                { id: 2, name: 'Петр Петров', email: 'petr@example.com', role: 'Модератор', status: 'active', date: '2024-01-14' },
+                { id: 3, name: 'Мария Сидорова', email: 'maria@example.com', role: 'Аналитик', status: 'pending', date: '2024-01-13' },
+                { id: 4, name: 'Алексей Козлов', email: 'alex@example.com', role: 'Пользователь', status: 'active', date: '2024-01-12' },
+                { id: 5, name: 'Екатерина Новикова', email: 'katya@example.com', role: 'Пользователь', status: 'inactive', date: '2024-01-11' },
+                { id: 6, name: 'Дмитрий Смирнов', email: 'dmitry@example.com', role: 'Пользователь', status: 'banned', date: '2024-01-10' }
+            ];
+            
+            const tableBody = document.getElementById('usersTableBody');
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = users.map(user => `
+                <tr>
+                    <td>${user.id}</td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div class="user-avatar-small">
+                                ${getInitials(user.name)}
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">${user.name}</div>
+                                <div style="font-size: 0.75rem; color: var(--gray);">ID: ${user.id}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${user.email}</td>
+                    <td>
+                        <span class="status-badge ${user.role === 'Администратор' ? 'active' : 
+                            user.role === 'Модератор' ? 'pending' : 'inactive'}">
+                            ${user.role}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="status-badge ${user.status}">
+                            ${getStatusText(user.status)}
+                        </span>
+                    </td>
+                    <td>${user.date}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn edit" onclick="editUser(${user.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn ${user.status === 'banned' ? '' : 'block'}" 
+                                    onclick="toggleUserStatus(${user.id}, '${user.status}')">
+                                <i class="fas ${user.status === 'banned' ? 'fa-unlock' : 'fa-ban'}"></i>
+                            </button>
+                            <button class="action-btn delete" onclick="deleteUser(${user.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            // Generate pagination
+            generatePagination('usersPagination', users.length, 10);
+        }
+        
+        // Load cities data
+        function loadCities() {
+            const cities = [
+                { id: 1, name: 'Москва', region: 'Московская область', population: '12.7M', api: 'Яндекс, 2ГИС', status: 'active' },
+                { id: 2, name: 'Санкт-Петербург', region: 'Ленинградская область', population: '5.4M', api: 'Яндекс, 2ГИС', status: 'active' },
+                { id: 3, name: 'Казань', region: 'Татарстан', population: '1.3M', api: 'Яндекс', status: 'active' },
+                { id: 4, name: 'Екатеринбург', region: 'Свердловская область', population: '1.5M', api: 'Яндекс', status: 'active' },
+                { id: 5, name: 'Новосибирск', region: 'Новосибирская область', population: '1.6M', api: 'Яндекс', status: 'pending' },
+                { id: 6, name: 'Сочи', region: 'Краснодарский край', population: '0.4M', api: 'Яндекс', status: 'active' }
+            ];
+            
+            const tableBody = document.getElementById('citiesTableBody');
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = cities.map(city => `
+                <tr>
+                    <td>${city.id}</td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-city" style="color: var(--primary);"></i>
+                            <span style="font-weight: 600;">${city.name}</span>
+                        </div>
+                    </td>
+                    <td>${city.region}</td>
+                    <td>${city.population}</td>
+                    <td>${city.api}</td>
+                    <td>
+                        <span class="status-badge ${city.status}">
+                            ${getStatusText(city.status)}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn edit" onclick="editCity(${city.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn ${city.status === 'active' ? 'block' : ''}" 
+                                    onclick="toggleCityStatus(${city.id}, '${city.status}')">
+                                <i class="fas ${city.status === 'active' ? 'fa-pause' : 'fa-play'}"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // Load incidents data
+        function loadIncidents() {
+            const incidents = [
+                { id: 1, type: 'ДТП', description: 'Столкновение двух автомобилей', city: 'Москва', time: '15:30', status: 'confirmed' },
+                { id: 2, type: 'Ремонт', description: 'Закрыта правая полоса', city: 'Санкт-Петербург', time: '14:45', status: 'confirmed' },
+                { id: 3, type: 'Полиция', description: 'Проверка документов', city: 'Казань', time: '13:20', status: 'pending' },
+                { id: 4, type: 'Камера', description: 'Камера не работает', city: 'Москва', time: '12:15', status: 'reported' }
+            ];
+            
+            const tableBody = document.getElementById('incidentsTableBody');
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = incidents.map(incident => `
+                <tr>
+                    <td>${incident.id}</td>
+                    <td>
+                        <span style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas ${getIncidentIcon(incident.type)}" 
+                               style="color: ${getIncidentColor(incident.type)};"></i>
+                            ${incident.type}
+                        </span>
+                    </td>
+                    <td>${incident.description}</td>
+                    <td>${incident.city}</td>
+                    <td>${incident.time}</td>
+                    <td>
+                        <span class="status-badge ${incident.status}">
+                            ${getStatusText(incident.status)}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn edit" onclick="editIncident(${incident.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn" onclick="confirmIncident(${incident.id})">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button class="action-btn delete" onclick="deleteIncident(${incident.id})">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // Load reports data
+        function loadReports() {
+            const reports = [
+                { id: 1, user: 'Иван Иванов', type: 'Неточные данные', description: 'Пробки отображаются некорректно', date: '2024-01-15', status: 'pending' },
+                { id: 2, user: 'Петр Петров', type: 'Ошибка карты', description: 'Отсутствует новая дорога', date: '2024-01-14', status: 'in_progress' },
+                { id: 3, user: 'Мария Сидорова', type: 'Предложение', description: 'Добавить велосипедные дорожки', date: '2024-01-13', status: 'resolved' }
+            ];
+            
+            const tableBody = document.getElementById('reportsTableBody');
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = reports.map(report => `
+                <tr>
+                    <td>${report.id}</td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div class="user-avatar-small">
+                                ${getInitials(report.user)}
+                            </div>
+                            <span>${report.user}</span>
+                        </div>
+                    </td>
+                    <td>${report.type}</td>
+                    <td>${report.description}</td>
+                    <td>${report.date}</td>
+                    <td>
+                        <span class="status-badge ${report.status}">
+                            ${getStatusText(report.status)}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn" onclick="viewReport(${report.id})">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="action-btn" onclick="updateReportStatus(${report.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // Helper functions
+        function getInitials(name) {
+            return name.split(' ').map(n => n[0]).join('').toUpperCase();
+        }
+        
+        function getStatusText(status) {
+            const statusMap = {
+                'active': 'Активный',
+                'pending': 'На проверке',
+                'inactive': 'Неактивный',
+                'banned': 'Заблокирован',
+                'confirmed': 'Подтвержден',
+                'reported': 'Сообщено',
+                'in_progress': 'В работе',
+                'resolved': 'Решено'
+            };
+            return statusMap[status] || status;
+        }
+        
+        function getIncidentIcon(type) {
+            const icons = {
+                'ДТП': 'fa-car-crash',
+                'Ремонт': 'fa-road',
+                'Полиция': 'fa-shield-alt',
+                'Камера': 'fa-video'
+            };
+            return icons[type] || 'fa-exclamation-triangle';
+        }
+        
+        function getIncidentColor(type) {
+            const colors = {
+                'ДТП': 'var(--danger)',
+                'Ремонт': 'var(--warning)',
+                'Полиция': 'var(--primary)',
+                'Камера': 'var(--success)'
+            };
+            return colors[type] || 'var(--gray)';
+        }
+        
+        function generatePagination(elementId, totalItems, itemsPerPage) {
+            const pagination = document.getElementById(elementId);
+            if (!pagination) return;
+            
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            
+            let html = `
+                <button class="page-btn disabled">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            `;
+            
+            for (let i = 1; i <= Math.min(5, totalPages); i++) {
+                html += `
+                    <button class="page-btn ${i === 1 ? 'active' : ''}">
+                        ${i}
+                    </button>
+                `;
+            }
+            
+            if (totalPages > 5) {
+                html += `
+                    <span>...</span>
+                    <button class="page-btn">${totalPages}</button>
+                `;
+            }
+            
+            html += `
+                <button class="page-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            `;
+            
+            pagination.innerHTML = html;
+        }
+        
+        function loadPageData(pageName) {
+            switch(pageName) {
+                case 'users':
+                    loadUsers();
+                    break;
+                case 'cities':
+                    loadCities();
+                    break;
+                case 'incidents':
+                    loadIncidents();
+                    break;
+                case 'reports':
+                    loadReports();
+                    break;
+            }
+        }
+        
+        function searchInPage(pageId, searchTerm) {
+            // Implement search functionality based on page
+            console.log(`Searching in ${pageId} for: ${searchTerm}`);
+        }
+        
+        // Action functions
+        function editUser(userId) {
+            showNotification(`Редактирование пользователя #${userId}`);
+        }
+        
+        function toggleUserStatus(userId, currentStatus) {
+            const newStatus = currentStatus === 'banned' ? 'active' : 'banned';
+            showNotification(`Пользователь #${userId} ${newStatus === 'banned' ? 'заблокирован' : 'разблокирован'}`);
+            loadUsers(); // Refresh list
+        }
+        
+        function deleteUser(userId) {
+            if (confirm(`Удалить пользователя #${userId}?`)) {
+                showNotification(`Пользователь #${userId} удален`);
+                loadUsers(); // Refresh list
+            }
+        }
+        
+        function editCity(cityId) {
+            showNotification(`Редактирование города #${cityId}`);
+        }
+        
+        function toggleCityStatus(cityId, currentStatus) {
+            const newStatus = currentStatus === 'active' ? 'inactive' : 'active';
+            showNotification(`Город #${cityId} ${newStatus === 'active' ? 'активирован' : 'деактивирован'}`);
+            loadCities(); // Refresh list
+        }
+        
+        function editIncident(incidentId) {
+            showNotification(`Редактирование инцидента #${incidentId}`);
+        }
+        
+        function confirmIncident(incidentId) {
+            showNotification(`Инцидент #${incidentId} подтвержден`);
+            loadIncidents(); // Refresh list
+        }
+        
+        function deleteIncident(incidentId) {
+            if (confirm(`Удалить инцидент #${incidentId}?`)) {
+                showNotification(`Инцидент #${incidentId} удален`);
+                loadIncidents(); // Refresh list
+            }
+        }
+        
+        function viewReport(reportId) {
+            showNotification(`Просмотр жалобы #${reportId}`);
+        }
+        
+        function updateReportStatus(reportId) {
+            showNotification(`Обновление статуса жалобы #${reportId}`);
+        }
+        
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <span>${message}</span>
+            `;
+            
+            notification.style.position = 'fixed';
+            notification.style.top = '1rem';
+            notification.style.right = '1rem';
+            notification.style.background = 'white';
+            notification.style.padding = '1rem';
+            notification.style.borderRadius = '0.5rem';
+            notification.style.boxShadow = 'var(--shadow-lg)';
+            notification.style.display = 'flex';
+            notification.style.alignItems = 'center';
+            notification.style.gap = '0.75rem';
+            notification.style.zIndex = '1000';
+            notification.style.animation = 'slideInRight 0.3s ease';
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>

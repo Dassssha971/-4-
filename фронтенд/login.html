@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | Траффик-Пульс РФ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Login Page Styles */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-logo i {
+            font-size: 2.5rem;
+            color: #3b82f6;
+        }
+
+        .auth-logo span {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #1f2937;
+        }
+
+        .auth-title {
+            font-size: 1.5rem;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-subtitle {
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #ef4444;
+        }
+
+        .form-error {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-error.show {
+            display: block;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .remember-me input {
+            width: auto;
+        }
+
+        .forgot-password {
+            color: #3b82f6;
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-primary:disabled {
+            background: #93c5fd;
+            cursor: not-allowed;
+        }
+
+        .auth-divider {
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .auth-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e5e7eb;
+        }
+
+        .auth-divider span {
+            background: white;
+            padding: 0 1rem;
+            color: #6b7280;
+            position: relative;
+        }
+
+        .social-auth {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            background: white;
+            color: #1f2937;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .social-btn:hover {
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+
+        .social-btn.vk {
+            color: #4C75A3;
+        }
+
+        .social-btn.yandex {
+            color: #FF0000;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .auth-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 2rem;
+            }
+
+            .social-auth {
+                grid-template-columns: 1fr;
+            }
+
+            .remember-forgot {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="auth-logo">
+                        <i class="fas fa-waves"></i>
+                        <span>Траффик-Пульс</span>
+                    </div>
+                    <h1 class="auth-title">Вход в систему</h1>
+                    <p class="auth-subtitle">Введите ваши учетные данные для доступа к платформе</p>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" 
+                               id="email" 
+                               class="form-input" 
+                               placeholder="Ваш email"
+                               required>
+                        <div class="form-error" id="emailError">
+                            Пожалуйста, введите корректный email
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Пароль</label>
+                        <div class="password-wrapper">
+                            <input type="password" 
+                                   id="password" 
+                                   class="form-input" 
+                                   placeholder="Ваш пароль"
+                                   required>
+                            <button type="button" class="password-toggle" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="form-error" id="passwordError">
+                            Пароль должен содержать минимум 6 символов
+                        </div>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <div class="remember-me">
+                            <input type="checkbox" id="rememberMe">
+                            <label for="rememberMe">Запомнить меня</label>
+                        </div>
+                        <a href="#" class="forgot-password" id="forgotPasswordLink">
+                            Забыли пароль?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Войти
+                    </button>
+                </form>
+
+                <!-- Social Login -->
+                <div class="auth-divider">
+                    <span>Или войти через</span>
+                </div>
+
+                <div class="social-auth">
+                    <button type="button" class="social-btn vk" id="vkLogin">
+                        <i class="fab fa-vk"></i>
+                        ВКонтакте
+                    </button>
+                    <button type="button" class="social-btn yandex" id="yandexLogin">
+                        <i class="fab fa-yandex"></i>
+                        Яндекс
+                    </button>
+                </div>
+
+                <!-- Registration Link -->
+                <div class="auth-footer">
+                    <p>Еще нет аккаунта? 
+                        <a href="register.html" class="auth-link">Зарегистрироваться</a>
+                    </p>
+                </div>  
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Login Page JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Элементы формы
+            const loginForm = document.getElementById('loginForm');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const togglePassword = document.getElementById('togglePassword');
+            const loginBtn = document.getElementById('loginBtn');
+            const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+            const vkLoginBtn = document.getElementById('vkLogin');
+            const yandexLoginBtn = document.getElementById('yandexLogin');
+            const rememberMe = document.getElementById('rememberMe');
+
+            // Переключение видимости пароля
+            if (togglePassword && passwordInput) {
+                togglePassword.addEventListener('click', function() {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+                    this.innerHTML = type === 'password' ? 
+                        '<i class="fas fa-eye"></i>' : 
+                        '<i class="fas fa-eye-slash"></i>';
+                });
+            }
+
+            // Восстановление пароля
+            if (forgotPasswordLink) {
+                forgotPasswordLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const email = prompt('Введите ваш email для восстановления пароля:');
+                    if (email) {
+                        showNotification(`Инструкция отправлена на ${email}`);
+                    }
+                });
+            }
+
+            // Социальный вход
+            if (vkLoginBtn) {
+                vkLoginBtn.addEventListener('click', function() {
+                    showNotification('Вход через ВКонтакте временно недоступен');
+                });
+            }
+            
+            if (yandexLoginBtn) {
+                yandexLoginBtn.addEventListener('click', function() {
+                    showNotification('Вход через Яндекс временно недоступен');
+                });
+            }
+
+            // Проверяем сохраненные данные при загрузке страницы
+            const savedEmail = localStorage.getItem('rememberedEmail');
+            if (savedEmail && emailInput) {
+                emailInput.value = savedEmail;
+                if (rememberMe) rememberMe.checked = true;
+            }
+
+            // Валидация формы
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    let isValid = true;
+                    
+                    // Валидация email
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(emailInput.value)) {
+                        emailInput.classList.add('error');
+                        const emailError = document.getElementById('emailError');
+                        if (emailError) emailError.classList.add('show');
+                        isValid = false;
+                    } else {
+                        emailInput.classList.remove('error');
+                        const emailError = document.getElementById('emailError');
+                        if (emailError) emailError.classList.remove('show');
+                    }
+                    
+                    // Валидация пароля
+                    if (passwordInput.value.length < 6) {
+                        passwordInput.classList.add('error');
+                        const passwordError = document.getElementById('passwordError');
+                        if (passwordError) passwordError.classList.add('show');
+                        isValid = false;
+                    } else {
+                        passwordInput.classList.remove('error');
+                        const passwordError = document.getElementById('passwordError');
+                        if (passwordError) passwordError.classList.remove('show');
+                    }
+                    
+                    if (!isValid) {
+                        return;
+                    }
+                    
+                    // Показываем загрузку
+                    const originalText = loginBtn.innerHTML;
+                    loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Вход...';
+                    loginBtn.disabled = true;
+                    
+                    // Собираем данные для отправки
+                    const loginData = {
+                        email: emailInput.value,
+                        password: passwordInput.value,
+                        remember: rememberMe.checked
+                    };
+                    
+                    // Отправляем на PHP сервер
+                    fetch('../сервуха/login.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(loginData)
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Сохраняем email если нужно
+                            if (rememberMe.checked) {
+                                localStorage.setItem('rememberedEmail', emailInput.value);
+                            } else {
+                                localStorage.removeItem('rememberedEmail');
+                            }
+                            
+                            // Сохраняем данные пользователя
+                            localStorage.setItem('authToken', data.data.token || 'token-' + Date.now());
+                            localStorage.setItem('userData', JSON.stringify(data.data.user));
+                            
+                            // Показываем успешное сообщение
+                            showNotification('Вход выполнен успешно!');
+                            
+                            // Редирект на дашборд
+                            setTimeout(() => {
+                                window.location.href = 'dashboard.html';
+                            }, 1000);
+                        } else {
+                            // Показываем ошибку
+                            alert(data.message || 'Неверный email или пароль');
+                            loginBtn.innerHTML = originalText;
+                            loginBtn.disabled = false;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Ошибка:', error);
+                        alert('Ошибка соединения с сервером');
+                        loginBtn.innerHTML = originalText;
+                        loginBtn.disabled = false;
+                    });
+                });
+            }
+            
+            // Автофокус на поле email
+            if (emailInput) {
+                emailInput.focus();
+            }
+        });
+
+        // Функция для показа уведомлений
+        function showNotification(message) {
+            // Удаляем старые уведомления
+            const oldNotifications = document.querySelectorAll('.notification');
+            oldNotifications.forEach(notification => {
+                notification.remove();
+            });
+            
+            // Создаем новое уведомление
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.style.position = 'fixed';
+            notification.style.top = '1rem';
+            notification.style.right = '1rem';
+            notification.style.background = '#10b981';
+            notification.style.color = 'white';
+            notification.style.padding = '1rem';
+            notification.style.borderRadius = '0.5rem';
+            notification.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.1)';
+            notification.style.zIndex = '1000';
+            notification.style.display = 'flex';
+            notification.style.alignItems = 'center';
+            notification.style.gap = '0.75rem';
+            
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Автоматическое удаление через 3 секунды
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html> 

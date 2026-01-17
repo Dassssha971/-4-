@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор города | Траффик-Пульс РФ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Additional styles for city selection page */
+        .city-selection {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 120px 0 60px;
+        }
+
+        .selection-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 0 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .selection-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .selection-sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .selection-map {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 1rem;
+            overflow: hidden;
+            position: relative;
+            min-height: 500px;
+        }
+
+        .map-preview {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            position: relative;
+        }
+
+        .selected-city-info {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .selected-city-info.active {
+            display: block;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .city-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .city-stat {
+            text-align: center;
+            padding: 0.5rem;
+            background: var(--light);
+            border-radius: 0.5rem;
+        }
+
+        .city-stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .city-stat-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+            display: block;
+        }
+
+        .recent-cities {
+            margin-top: 2rem;
+        }
+
+        .recent-city {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .recent-city:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .recent-city:hover .recent-city-name {
+            color: white;
+        }
+
+        .recent-city-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .recent-city-name {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .recent-city-region {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        .map-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            transform: translate(-50%, -50%);
+        }
+
+        .map-dot:hover {
+            transform: translate(-50%, -50%) scale(1.5);
+        }
+
+        .map-dot.moscow { top: 30%; left: 40%; }
+        .map-dot.spb { top: 25%; left: 35%; }
+        .map-dot.kazan { top: 35%; left: 45%; }
+        .map-dot.ekb { top: 40%; left: 55%; }
+        .map-dot.nnov { top: 35%; left: 42%; }
+        .map-dot.sochi { top: 50%; left: 38%; }
+
+        .map-dot.active {
+            width: 20px;
+            height: 20px;
+            background: var(--warning);
+            box-shadow: 0 0 20px var(--warning);
+        }
+
+        .city-search-container {
+            margin-bottom: 2rem;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+        }
+
+        .search-input-wrapper i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid var(--gray-light);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-lg);
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 1rem;
+            cursor: pointer;
+            border-bottom: 1px solid var(--gray-light);
+            transition: background var(--transition-fast);
+        }
+
+        .search-result-item:hover {
+            background: var(--light);
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .detect-location-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--light);
+            border: 2px dashed var(--gray-light);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            margin-bottom: 1rem;
+        }
+
+        .detect-location-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .confirmation-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .confirmation-btn {
+            width: 100%;
+            padding: 1.25rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .confirmation-btn.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .map-legend {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .legend-color.low { background: var(--success); }
+        .legend-color.medium { background: var(--warning); }
+        .legend-color.high { background: var(--danger); }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-waves"></i>
+                    <span>Траффик-Пульс</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="index.html">На главную</a>
+                    <a href="login.html">Войти</a>
+                    <a href="register.html" class="btn-primary">Регистрация</a>
+                </div>
+                
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- City Selection Section -->
+    <section class="city-selection">
+        <div class="selection-container">
+            <!-- Left Sidebar -->
+            <div class="selection-sidebar">
+                <h1 class="section-title" style="text-align: left; font-size: 2rem;">
+                    Выберите ваш город
+                </h1>
+                <p class="section-subtitle" style="text-align: left; margin-bottom: 2rem;">
+                    Платформа адаптируется под выбранный регион и предоставляет актуальную информацию
+                </p>
+
+                <!-- Location Detection -->
+                <div class="detect-location-btn" id="detectLocationBtn">
+                    <i class="fas fa-location-crosshairs"></i>
+                    Определить местоположение автоматически
+                </div>
+
+                <!-- Search -->
+                <div class="city-search-container">
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" 
+                               id="citySearch" 
+                               class="search-input" 
+                               placeholder="Начните вводить название города или региона...">
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+                </div>
+
+                <!-- Selected City Info -->
+                <div class="selected-city-info" id="selectedCityInfo">
+                    <h3 style="margin-bottom: 1rem;">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="selectedCityName">Москва</span>
+                    </h3>
+                    <p id="selectedCityRegion">Московская область</p>
+                    
+                    <div class="city-stats">
+                        <div class="city-stat">
+                            <span class="city-stat-value" id="cityPopulation">12.7M</span>
+                            <span class="city-stat-label">Население</span>
+                        </div>
+                        <div class="city-stat">
+                            <span class="city-stat-value" id="cityTraffic">65%</span>
+                            <span class="city-stat-label">Загрузка дорог</span>
+                        </div>
+                        <div class="city-stat">
+                            <span class="city-stat-value" id="cityIncidents">12</span>
+                            <span class="city-stat-label">Инцидентов</span>
+                        </div>
+                        <div class="city-stat">
+                            <span class="city-stat-value" id="cityTransport">258</span>
+                            <span class="city-stat-label">Маршрутов</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Cities -->
+                <div class="recent-cities">
+                    <h4 style="margin-bottom: 1rem; color: var(--gray);">
+                        <i class="fas fa-history"></i>
+                        Недавно выбранные
+                    </h4>
+                    <div id="recentCitiesList">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Confirmation -->
+                <div class="confirmation-section">
+                    <button class="btn-primary confirmation-btn" id="confirmSelectionBtn" disabled>
+                        <i class="fas fa-check-circle"></i>
+                        Подтвердить выбор
+                    </button>
+                    <p style="text-align: center; margin-top: 1rem; color: var(--gray); font-size: 0.875rem;">
+                        После подтверждения вы перейдете в личный кабинет
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Map -->
+            <div class="selection-map">
+                <div class="map-preview" id="mapPreview">
+                    <!-- Interactive Map Dots -->
+                    <div class="map-dot moscow active" data-city="Москва" title="Москва"></div>
+                    <div class="map-dot spb" data-city="Санкт-Петербург" title="Санкт-Петербург"></div>
+                    <div class="map-dot kazan" data-city="Казань" title="Казань"></div>
+                    <div class="map-dot ekb" data-city="Екатеринбург" title="Екатеринбург"></div>
+                    <div class="map-dot nnov" data-city="Нижний Новгород" title="Нижний Новгород"></div>
+                    <div class="map-dot sochi" data-city="Сочи" title="Сочи"></div>
+
+                    <!-- Traffic Lines -->
+                    <div class="traffic-line line-1"></div>
+                    <div class="traffic-line line-2"></div>
+                    <div class="traffic-line line-3"></div>
+                </div>
+
+                <!-- Map Legend -->
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <span class="legend-color low"></span>
+                        <span>Свободно</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color medium"></span>
+                        <span>Средняя</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color high"></span>
+                        <span>Пробки</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-waves"></i>
+                        <span>Траффик-Пульс</span>
+                    </a>
+                    <p class="footer-description">
+                        Национальная платформа мониторинга транспортных потоков
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Траффик-Пульс. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/city-selector.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

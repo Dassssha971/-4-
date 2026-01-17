@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта трафика | Траффик-Пульс РФ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Mapbox GL -->
+    <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+    <style>
+        /* Map Page Styles */
+        .map-page {
+            display: flex;
+            min-height: 100vh;
+            background: var(--light);
+        }
+
+        /* Sidebar */
+        .map-sidebar {
+            width: 300px;
+            background: white;
+            border-right: 1px solid var(--gray-light);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 100;
+        }
+
+        .map-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .map-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .map-subtitle {
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+
+        /* Map Controls */
+        .map-controls {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .control-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .control-option:hover {
+            background: var(--light);
+        }
+
+        .control-option.active {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 3px solid var(--primary);
+        }
+
+        .control-icon {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .control-icon.traffic { background: var(--danger); }
+        .control-icon.transport { background: var(--primary); }
+        .control-icon.pedestrian { background: var(--success); }
+        .control-icon.cameras { background: var(--warning); }
+        .control-icon.incidents { background: var(--danger); }
+        .control-icon.weather { background: var(--secondary); }
+
+        .control-checkbox {
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid var(--gray-light);
+            border-radius: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .control-checkbox.checked {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .control-checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 0.75rem;
+        }
+
+        /* Traffic Legend */
+        .traffic-legend {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .legend-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .legend-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .legend-color {
+            width: 1rem;
+            height: 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        .legend-color.free { background: var(--success); }
+        .legend-color.light { background: #10b981; }
+        .legend-color.medium { background: var(--warning); }
+        .legend-color.heavy { background: var(--danger); }
+        .legend-color.blocked { background: #7c3aed; }
+
+        .legend-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* City Selector */
+        .city-selector-map {
+            margin-bottom: 1.5rem;
+        }
+
+        .city-search {
+            position: relative;
+        }
+
+        .city-search i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .city-search input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .popular-cities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .city-chip {
+            padding: 0.5rem 0.75rem;
+            background: var(--light);
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .city-chip:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Map Container */
+        .map-container-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        #trafficMap {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Map Overlay Controls */
+        .map-overlay-controls {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 1000;
+        }
+
+        .map-control-btn {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.5rem;
+            background: white;
+            border: 1px solid var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-md);
+        }
+
+        .map-control-btn:hover {
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+
+        .map-control-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Search Overlay */
+        .search-overlay {
+            position: absolute;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            max-width: 90%;
+            z-index: 1000;
+        }
+
+        .search-box-map {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-lg);
+            padding: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .search-box-map i {
+            color: var(--gray);
+        }
+
+        .search-box-map input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 0.875rem;
+        }
+
+        .search-results-map {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-lg);
+            margin-top: 0.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .search-result {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--gray-light);
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+
+        .search-result:hover {
+            background: var(--light);
+        }
+
+        .search-result:last-child {
+            border-bottom: none;
+        }
+
+        /* Traffic Info Panel */
+        .traffic-info-panel {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-lg);
+            padding: 1rem;
+            z-index: 1000;
+            display: none;
+        }
+
+        .traffic-info-panel.active {
+            display: block;
+            animation: slideInUp 0.3s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .info-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .info-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .info-stat {
+            text-align: center;
+        }
+
+        .info-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-stat-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* Incident Report Modal */
+        .incident-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .incident-modal.active {
+            display: flex;
+        }
+
+        .incident-form {
+            background: white;
+            border-radius: 1rem;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+        }
+
+        /* Route Planner */
+        .route-planner {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            width: 350px;
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-lg);
+            padding: 1rem;
+            z-index: 1000;
+            display: none;
+        }
+
+        .route-planner.active {
+            display: block;
+        }
+
+        /* Mobile Responsive */
+        .mobile-map-toggle {
+            display: none;
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 1024px) {
+            .map-sidebar {
+                position: fixed;
+                left: -100%;
+                top: 0;
+                bottom: 0;
+                transition: left 0.3s ease;
+                box-shadow: var(--shadow-xl);
+            }
+
+            .map-sidebar.active {
+                left: 0;
+            }
+
+            .mobile-map-toggle {
+                display: flex;
+            }
+
+            .search-overlay {
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .info-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .map-overlay-controls {
+                top: auto;
+                bottom: 5rem;
+                right: 1rem;
+                flex-direction: row;
+            }
+
+            .map-control-btn {
+                width: 2.25rem;
+                height: 2.25rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .info-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .route-planner {
+                width: 90%;
+            }
+        }
+
+        /* Traffic Animation */
+        .traffic-animation {
+            position: absolute;
+            pointer-events: none;
+            z-index: 500;
+        }
+
+        .traffic-vehicle {
+            position: absolute;
+            width: 12px;
+            height: 6px;
+            border-radius: 2px;
+            background: white;
+            box-shadow: 0 0 4px rgba(255,255,255,0.5);
+        }
+
+        /* Custom Map Styles */
+        .mapboxgl-popup {
+            max-width: 300px;
+        }
+
+        .mapboxgl-popup-content {
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .incident-popup h3 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .incident-popup p {
+            margin: 0.25rem 0;
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        .popup-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        /* Loading Overlay */
+        .map-loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .loading-spinner {
+            width: 3rem;
+            height: 3rem;
+            border: 3px solid var(--gray-light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="map-page">
+        <!-- Sidebar -->
+        <aside class="map-sidebar" id="mapSidebar">
+            <div class="map-header">
+                <h2 class="map-title">Карта трафика</h2>
+                <p class="map-subtitle">Москва • Обновлено 2 мин назад</p>
+            </div>
+
+            <!-- City Selector -->
+            <div class="city-selector-map">
+                <div class="city-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="citySearchInput" placeholder="Поиск города...">
+                </div>
+                <div class="popular-cities">
+                    <span class="city-chip" data-city="Москва">Москва</span>
+                    <span class="city-chip" data-city="Санкт-Петербург">СПб</span>
+                    <span class="city-chip" data-city="Казань">Казань</span>
+                    <span class="city-chip" data-city="Екатеринбург">Екб</span>
+                    <span class="city-chip" data-city="Новосибирск">Нск</span>
+                </div>
+            </div>
+
+            <!-- Map Layers -->
+            <div class="map-controls">
+                <div class="control-group">
+                    <div class="control-title">
+                        <i class="fas fa-layer-group"></i>
+                        Слои карты
+                    </div>
+                    <div class="control-options">
+                        <div class="control-option active" data-layer="traffic">
+                            <div class="control-icon traffic">
+                                <i class="fas fa-traffic-light"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500;">Пробки</div>
+                                <div style="font-size: 0.75rem; color: var(--gray);">Уровень загруженности</div>
+                            </div>
+                            <div class="control-checkbox checked"></div>
+                        </div>
+
+                        <div class="control-option" data-layer="transport">
+                            <div class="control-icon transport">
+                                <i class="fas fa-bus"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500;">Транспорт</div>
+                                <div style="font-size: 0.75rem; color: var(--gray);">Автобусы, метро, трамваи</div>
+                            </div>
+                            <div class="control-checkbox"></div>
+                        </div>
+
+                        <div class="control-option" data-layer="incidents">
+                            <div class="control-icon incidents">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500;">Инциденты</div>
+                                <div style="font-size: 0.75rem; color: var(--gray);">ДТП, ремонты, проверки</div>
+                            </div>
+                            <div class="control-checkbox"></div>
+                        </div>
+
+                        <div class="control-option" data-layer="cameras">
+                            <div class="control-icon cameras">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500;">Камеры</div>
+                                <div style="font-size: 0.75rem; color: var(--gray);">Дорожные камеры</div>
+                            </div>
+                            <div class="control-checkbox"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Traffic Legend -->
+            <div class="traffic-legend">
+                <div class="legend-title">Уровень пробок</div>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <div class="legend-color free"></div>
+                        <span class="legend-label">Свободно (0-2 балла)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color light"></div>
+                        <span class="legend-label">Мало (3-4 балла)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color medium"></div>
+                        <span class="legend-label">Средне (5-6 баллов)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color heavy"></div>
+                        <span class="legend-label">Много (7-8 баллов)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color blocked"></div>
+                        <span class="legend-label">Затор (9-10 баллов)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="btn-primary" id="reportIncidentBtn" style="width: 100%; margin-bottom: 0.75rem;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Сообщить об инциденте
+                </button>
+                <button class="btn-outline" id="planRouteBtn" style="width: 100%;">
+                    <i class="fas fa-route"></i>
+                    Построить маршрут
+                </button>
+            </div>
+        </aside>
+
+        <!-- Map Container -->
+        <div class="map-container-wrapper">
+            <!-- Loading Overlay -->
+            <div class="map-loading" id="mapLoading">
+                <div class="loading-spinner"></div>
+                <p>Загрузка карты...</p>
+            </div>
+
+            <!-- Map -->
+            <div id="trafficMap"></div>
+
+            <!-- Map Controls Overlay -->
+            <div class="map-overlay-controls">
+                <button class="map-control-btn" id="zoomInBtn" title="Приблизить">
+                    <i class="fas fa-plus"></i>
+                </button>
+                <button class="map-control-btn" id="zoomOutBtn" title="Отдалить">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button class="map-control-btn" id="locationBtn" title="Мое местоположение">
+                    <i class="fas fa-location-crosshairs"></i>
+                </button>
+                <button class="map-control-btn" id="fullscreenBtn" title="Полный экран">
+                    <i class="fas fa-expand"></i>
+                </button>
+                <button class="map-control-btn" id="refreshBtn" title="Обновить данные">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+
+            <!-- Search Overlay -->
+            <div class="search-overlay">
+                <div class="search-box-map">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="mapSearchInput" placeholder="Поиск адреса, места или координат...">
+                    <button class="btn-primary btn-small" id="clearSearchBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="search-results-map" id="searchResults"></div>
+            </div>
+
+            <!-- Route Planner -->
+            <div class="route-planner" id="routePlanner">
+                <div style="margin-bottom: 1rem;">
+                    <h3 style="margin-bottom: 0.5rem;">Построение маршрута</h3>
+                    <div class="form-group">
+                        <label class="form-label">Откуда</label>
+                        <input type="text" class="form-input" id="routeFrom" placeholder="Текущее местоположение">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Куда</label>
+                        <input type="text" class="form-input" id="routeTo" placeholder="Введите адрес назначения">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Тип транспорта</label>
+                        <select class="form-input" id="routeType">
+                            <option value="car">Автомобиль</option>
+                            <option value="bus">Общественный транспорт</option>
+                            <option value="walking">Пешком</option>
+                            <option value="bicycle">Велосипед</option>
+                        </select>
+                    </div>
+                    <div class="form-buttons" style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                        <button class="btn-primary" id="calculateRouteBtn">Построить</button>
+                        <button class="btn-outline" id="cancelRouteBtn">Отмена</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Traffic Info Panel -->
+            <div class="traffic-info-panel" id="trafficInfoPanel">
+                <div class="info-header">
+                    <h3 style="margin: 0;">Информация о трафике</h3>
+                    <button class="btn-outline btn-small" id="closeInfoBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="info-stats">
+                    <div class="info-stat">
+                        <div class="info-stat-value" id="trafficScore">7.2</div>
+                        <div class="info-stat-label">Общий балл пробок</div>
+                    </div>
+                    <div class="info-stat">
+                        <div class="info-stat-value" id="avgSpeed">42 км/ч</div>
+                        <div class="info-stat-label">Средняя скорость</div>
+                    </div>
+                    <div class="info-stat">
+                        <div class="info-stat-value" id="incidentsCount">12</div>
+                        <div class="info-stat-label">Активных инцидентов</div>
+                    </div>
+                    <div class="info-stat">
+                        <div class="info-stat-value" id="updateTime">2 мин</div>
+                        <div class="info-stat-label">Обновлено назад</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <button class="mobile-map-toggle" id="mobileMenuToggle">
+            <i class="fas fa-layer-group"></i>
+        </button>
+    </div>
+
+    <!-- Incident Report Modal -->
+    <div class="incident-modal" id="incidentModal">
+        <div class="incident-form">
+            <h3 style="margin-bottom: 1.5rem;">Сообщить об инциденте</h3>
+            <form id="incidentForm">
+                <div class="form-group">
+                    <label class="form-label">Тип инцидента</label>
+                    <select class="form-input" id="incidentType" required>
+                        <option value="">Выберите тип</option>
+                        <option value="accident">ДТП</option>
+                        <option value="roadwork">Ремонт дороги</option>
+                        <option value="police">Проверка ГИБДД</option>
+                        <option value="traffic_jam">Пробка</option>
+                        <option value="road_closed">Дорога перекрыта</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Описание</label>
+                    <textarea class="form-input" id="incidentDescription" 
+                              rows="3" 
+                              placeholder="Опишите ситуацию..." 
+                              required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Местоположение</label>
+                    <input type="text" 
+                           class="form-input" 
+                           id="incidentLocation" 
+                           placeholder="Укажите адрес или выберите на карте"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Фото (опционально)</label>
+                    <div style="border: 2px dashed var(--gray-light); border-radius: 0.5rem; padding: 2rem; text-align: center; cursor: pointer;" 
+                         id="photoUploadArea">
+                        <i class="fas fa-camera" style="font-size: 2rem; color: var(--gray); margin-bottom: 0.5rem;"></i>
+                        <div style="color: var(--gray);">Нажмите для загрузки фото</div>
+                        <input type="file" id="incidentPhoto" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="form-buttons" style="display: flex; gap: 0.5rem; margin-top: 1.5rem;">
+                    <button type="button" class="btn-outline" id="cancelIncidentBtn">Отмена</button>
+                    <button type="submit" class="btn-primary">Отправить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Mapbox Access Token (замените на ваш токен)
+        mapboxgl.accessToken = 'pk.eyJ1IjoiZXhhbXBsZSIsImEiOiJjbDZyamV2cm4wMmdyM2NxZXp5N2F5N2d3In0.1234567890';
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализация карты
+            let map = null;
+            let userLocation = null;
+            let trafficLayer = null;
+            let incidentsLayer = null;
+            let transportLayer = null;
+            
+            // Элементы DOM
+            const mapLoading = document.getElementById('mapLoading');
+            const mapSidebar = document.getElementById('mapSidebar');
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const controlOptions = document.querySelectorAll('.control-option');
+            const cityChips = document.querySelectorAll('.city-chip');
+            const searchInput = document.getElementById('mapSearchInput');
+            const searchResults = document.getElementById('searchResults');
+            const reportIncidentBtn = document.getElementById('reportIncidentBtn');
+            const planRouteBtn = document.getElementById('planRouteBtn');
+            const incidentModal = document.getElementById('incidentModal');
+            const routePlanner = document.getElementById('routePlanner');
+            const trafficInfoPanel = document.getElementById('trafficInfoPanel');
+            
+            // Инициализация карты
+            function initMap() {
+                try {
+                    map = new mapboxgl.Map({
+                        container: 'trafficMap',
+                        style: 'mapbox://styles/mapbox/light-v11',
+                        center: [37.6173, 55.7558], // Москва
+                        zoom: 10,
+                        attributionControl: false
+                    });
+                    
+                    // Добавляем элементы управления
+                    map.addControl(new mapboxgl.NavigationControl(), 'top-right');
+                    map.addControl(new mapboxgl.AttributionControl({
+                        compact: true
+                    }));
+                    
+                    // Загружаем слои трафика
+                    map.on('load', function() {
+                        // Скрываем загрузку
+                        mapLoading.style.display = 'none';
+                        
+                        // Добавляем слой трафика
+                        addTrafficLayer();
+                        
+                        // Добавляем слой инцидентов
+                        addIncidentsLayer();
+                        
+                        // Инициализируем поиск
+                        initSearch();
+                        
+                        // Запускаем обновление данных
+                        startDataUpdates();
+                    });
+                    
+                    // Обработка кликов по карте
+                    map.on('click', function(e) {
+                        const features = map.queryRenderedFeatures(e.point, {
+                            layers: ['incidents']
+                        });
+                        
+                        if (features.length > 0) {
+                            showIncidentPopup(features[0]);
+                        } else {
+                            // Показать информацию о месте
+                            showLocationInfo(e.lngLat);
+                        }
+                    });
+                    
+                    // Обработка движения карты
+                    map.on('moveend', updateTrafficInfo);
+                    
+                } catch (error) {
+                    console.error('Ошибка инициализации карты:', error);
+                    mapLoading.innerHTML = `
+                        <div style="color: var(--danger); text-align: center;">
+                            <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                            <p>Не удалось загрузить карту. Проверьте подключение к интернету.</p>
+                            <button class="btn-primary" onclick="location.reload()">Повторить</button>
+                        </div>
+                    `;
+                }
+            }
+            
+            // Добавление слоя трафика
+            function addTrafficLayer() {
+                if (!map) return;
+                
+                // Пример данных трафика (в реальном приложении данные будут с API)
+                const trafficData = {
+                    type: 'FeatureCollection',
+                    features: [
+                        {
+                            type: 'Feature',
+                            properties: {
+                                level: 8,
+                                speed: 20,
+                                name: 'Ленинский проспект'
+                            },
+                            geometry: {
+                                type: 'LineString',
+                                coordinates: [
+                                    [37.5, 55.7],
+                                    [37.6, 55.7],
+                                    [37.7, 55.7]
+                                ]
+                            }
+                        },
+                        {
+                            type: 'Feature',
+                            properties: {
+                                level: 3,
+                                speed: 60,
+                                name: 'МКАД'
+                            },
+                            geometry: {
+                                type: 'LineString',
+                                coordinates: [
+                                    [37.4, 55.8],
+                                    [37.5, 55.8],
+                                    [37.6, 55.8]
+                                ]
+                            }
+                        }
+                    ]
+                };
+                
+                // Добавляем источник данных
+                map.addSource('traffic', {
+                    type: 'geojson',
+                    data: trafficData
+                });
+                
+                // Добавляем слой
+                map.addLayer({
+                    id: 'traffic',
+                    type: 'line',
+                    source: 'traffic',
+                    paint: {
+                        'line-color': [
+                            'case',
+                            ['<=', ['get', 'level'], 2], '#10b981',
+                            ['<=', ['get', 'level'], 4], '#10b981',
+                            ['<=', ['get', 'level'], 6], '#f59e0b',
+                            ['<=', ['get', 'level'], 8], '#ef4444',
+                            '#7c3aed'
+                        ],
+                        'line-width': [
+                            'interpolate',
+                            ['linear'],
+                            ['zoom'],
+                            10, 2,
+                            15, 8
+                        ],
+                        'line-opacity': 0.7
+                    }
+                });
+                
+                trafficLayer = 'traffic';
+            }
+            
+            // Добавление слоя инцидентов
+            function addIncidentsLayer() {
+                if (!map) return;
+                
+                const incidentsData = {
+                    type: 'FeatureCollection',
+                    features: [
+                        {
+                            type: 'Feature',
+                            properties: {
+                                id: 1,
+                                type: 'accident',
+                                title: 'ДТП на Ленинском',
+                                description: 'Столкновение двух автомобилей',
+                                time: '15:30',
+                                severity: 'high'
+                            },
+                            geometry: {
+                                type: 'Point',
+                                coordinates: [37.55, 55.75]
+                            }
+                        },
+                        {
+                            type: 'Feature',
+                            properties: {
+                                id: 2,
+                                type: 'roadwork',
+                                title: 'Ремонт дороги',
+                                description: 'Закрыта правая полоса',
+                                time: '14:45',
+                                severity: 'medium'
+                            },
+                            geometry: {
+                                type: 'Point',
+                                coordinates: [37.6, 55.8]
+                            }
+                        }
+                    ]
+                };
+                
+                map.addSource('incidents', {
+                    type: 'geojson',
+                    data: incidentsData
+                });
+                
+                map.addLayer({
+                    id: 'incidents',
+                    type: 'circle',
+                    source: 'incidents',
+                    paint: {
+                        'circle-color': [
+                            'case',
+                            ['==', ['get', 'type'], 'accident'], '#ef4444',
+                            ['==', ['get', 'type'], 'roadwork'], '#f59e0b',
+                            ['==', ['get', 'type'], 'police'], '#3b82f6',
+                            '#6b7280'
+                        ],
+                        'circle-radius': 8,
+                        'circle-stroke-width': 2,
+                        'circle-stroke-color': '#ffffff'
+                    }
+                });
+                
+                incidentsLayer = 'incidents';
+            }
+            
+            // Инициализация поиска
+            function initSearch() {
+                if (!map) return;
+                
+                // Поиск по карте
+                searchInput.addEventListener('input', debounce(function(e) {
+                    const query = e.target.value.trim();
+                    
+                    if (query.length < 2) {
+                        searchResults.style.display = 'none';
+                        return;
+                    }
+                    
+                    // Имитация поиска (в реальном приложении будет запрос к API)
+                    const mockResults = [
+                        { name: 'Ленинский проспект, Москва', type: 'road', coordinates: [37.55, 55.75] },
+                        { name: 'Красная площадь, Москва', type: 'place', coordinates: [37.6173, 55.7541] },
+                        { name: 'Московский Кремль', type: 'landmark', coordinates: [37.617, 55.752] }
+                    ];
+                    
+                    const filtered = mockResults.filter(item => 
+                        item.name.toLowerCase().includes(query.toLowerCase())
+                    );
+                    
+                    if (filtered.length > 0) {
+                        searchResults.innerHTML = filtered.map(item => `
+                            <div class="search-result" data-coords="${item.coordinates}">
+                                <div style="font-weight: 500;">${item.name}</div>
+                                <div style="font-size: 0.75rem; color: var(--gray);">
+                                    <i class="fas fa-${item.type === 'road' ? 'road' : 'map-marker-alt'}"></i>
+                                    ${item.type === 'road' ? 'Дорога' : 'Место'}
+                                </div>
+                            </div>
+                        `).join('');
+                        
+                        searchResults.style.display = 'block';
+                        
+                        // Обработка кликов по результатам
+                        document.querySelectorAll('.search-result').forEach(result => {
+                            result.addEventListener('click', function() {
+                                const coords = JSON.parse(this.dataset.coords);
+                                map.flyTo({
+                                    center: coords,
+                                    zoom: 14
+                                });
+                                
+                                // Добавляем маркер
+                                new mapboxgl.Marker()
+                                    .setLngLat(coords)
+                                    .addTo(map);
+                                
+                                searchResults.style.display = 'none';
+                                searchInput.value = this.querySelector('div').textContent;
+                            });
+                        });
+                    } else {
+                        searchResults.innerHTML = '<div class="search-result">Ничего не найдено</div>';
+                        searchResults.style.display = 'block';
+                    }
+                }, 300));
+                
+                // Очистка поиска
+                document.getElementById('clearSearchBtn').addEventListener('click', function() {
+                    searchInput.value = '';
+                    searchResults.style.display = 'none';
+                });
+            }
+            
+            // Управление слоями карты
+            controlOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const layer = this.dataset.layer;
+                    const checkbox = this.querySelector('.control-checkbox');
+                    
+                    // Переключаем состояние
+                    this.classList.toggle('active');
+                    checkbox.classList.toggle('checked');
+                    
+                    // Управляем видимостью слоя
+                    toggleMapLayer(layer, this.classList.contains('active'));
+                });
+            });
+            
+            // Переключение городов
+            cityChips.forEach(chip => {
+                chip.addEventListener('click', function() {
+                    const city = this.dataset.city;
+                    switchCity(city);
+                });
+            });
+            
+            // Переключение города
+            function switchCity(city) {
+                const cityCoordinates = {
+                    'Москва': [37.6173, 55.7558],
+                    'Санкт-Петербург': [30.3351, 59.9343],
+                    'Казань': [49.1064, 55.7961],
+                    'Екатеринбург': [60.6057, 56.8389],
+                    'Новосибирск': [82.9357, 55.0084]
+                };
+                
+                if (cityCoordinates[city]) {
+                    map.flyTo({
+                        center: cityCoordinates[city],
+                        zoom: 11
+                    });
+                    
+                    // Обновляем информацию в сайдбаре
+                    document.querySelector('.map-subtitle').textContent = `${city} • Обновлено 2 мин назад`;
+                }
+            }
+            
+            // Управление видимостью слоев
+            function toggleMapLayer(layer, visible) {
+                if (!map || !map.getLayer(layer)) return;
+                
+                if (visible) {
+                    map.setLayoutProperty(layer, 'visibility', 'visible');
+                } else {
+                    map.setLayoutProperty(layer, 'visibility', 'none');
+                }
+            }
+            
+            // Мобильное меню
+            mobileMenuToggle.addEventListener('click', function() {
+                mapSidebar.classList.toggle('active');
+            });
+            
+            // Закрытие сайдбара при клике на карту
+            mapSidebar.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+            
+            document.addEventListener('click', function() {
+                if (window.innerWidth <= 1024) {
+                    mapSidebar.classList.remove('active');
+                }
+            });
+            
+            // Кнопки управления картой
+            document.getElementById('zoomInBtn').addEventListener('click', function() {
+                map.zoomIn();
+            });
+            
+            document.getElementById('zoomOutBtn').addEventListener('click', function() {
+                map.zoomOut();
+            });
+            
+            document.getElementById('locationBtn').addEventListener('click', function() {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function(position) {
+                        userLocation = [position.coords.longitude, position.coords.latitude];
+                        
+                        map.flyTo({
+                            center: userLocation,
+                            zoom: 15
+                        });
+                        
+                        // Добавляем маркер местоположения
+                        new mapboxgl.Marker({
+                            color: '#3b82f6'
+                        })
+                        .setLngLat(userLocation)
+                        .addTo(map);
+                        
+                    }, function(error) {
+                        alert('Не удалось определить местоположение');
+                    });
+                } else {
+                    alert('Геолокация не поддерживается вашим браузером');
+                }
+            });
+            
+            document.getElementById('fullscreenBtn').addEventListener('click', function() {
+                const elem = document.documentElement;
+                
+                if (!document.fullscreenElement) {
+                    if (elem.requestFullscreen) {
+                        elem.requestFullscreen();
+                    } else if (elem.webkitRequestFullscreen) {
+                        elem.webkitRequestFullscreen();
+                    } else if (elem.msRequestFullscreen) {
+                        elem.msRequestFullscreen();
+                    }
+                    this.innerHTML = '<i class="fas fa-compress"></i>';
+                } else {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    } else if (document.msExitFullscreen) {
+                        document.msExitFullscreen();
+                    }
+                    this.innerHTML = '<i class="fas fa-expand"></i>';
+                }
+            });
+            
+            document.getElementById('refreshBtn').addEventListener('click', function() {
+                // Анимация обновления
+                this.classList.add('refreshing');
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                
+                // Имитация обновления данных
+                setTimeout(() => {
+                    updateTrafficData();
+                    this.classList.remove('refreshing');
+                    this.innerHTML = '<i class="fas fa-sync-alt"></i>';
+                    
+                    showNotification('Данные обновлены');
+                }, 1000);
+            });
+            
+            // Сообщить об инциденте
+            reportIncidentBtn.addEventListener('click', function() {
+                incidentModal.classList.add('active');
+            });
+            
+            // Построение маршрута
+            planRouteBtn.addEventListener('click', function() {
+                routePlanner.classList.add('active');
+            });
+            
+            // Закрытие модальных окон
+            document.getElementById('cancelIncidentBtn').addEventListener('click', function() {
+                incidentModal.classList.remove('active');
+            });
+            
+            document.getElementById('cancelRouteBtn').addEventListener('click', function() {
+                routePlanner.classList.remove('active');
+            });
+            
+            document.getElementById('closeInfoBtn').addEventListener('click', function() {
+                trafficInfoPanel.classList.remove('active');
+            });
+            
+            // Отправка формы инцидента
+            document.getElementById('incidentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const type = document.getElementById('incidentType').value;
+                const description = document.getElementById('incidentDescription').value;
+                const location = document.getElementById('incidentLocation').value;
+                
+                // Имитация отправки
+                showNotification('Инцидент отправлен на модерацию');
+                incidentModal.classList.remove('active');
+                
+                // Очистка формы
+                this.reset();
+            });
+            
+            // Загрузка фото
+            document.getElementById('photoUploadArea').addEventListener('click', function() {
+                document.getElementById('incidentPhoto').click();
+            });
+            
+            document.getElementById('incidentPhoto').addEventListener('change', function(e) {
+                if (this.files && this.files[0]) {
+                    const fileName = this.files[0].name;
+                    document.getElementById('photoUploadArea').innerHTML = `
+                        <i class="fas fa-check" style="color: var(--success); font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                        <div>${fileName}</div>
+                    `;
+                }
+            });
+            
+            // Построение маршрута
+            document.getElementById('calculateRouteBtn').addEventListener('click', function() {
+                const from = document.getElementById('routeFrom').value;
+                const to = document.getElementById('routeTo').value;
+                const type = document.getElementById('routeType').value;
+                
+                if (!to) {
+                    alert('Пожалуйста, укажите пункт назначения');
+                    return;
+                }
+                
+                // Имитация построения маршрута
+                showNotification('Маршрут построен');
+                routePlanner.classList.remove('active');
+                
+                // Здесь будет код для отображения маршрута на карте
+            });
+            
+            // Инициализация карты
+            initMap();
+            
+            // Показ информации о местоположении
+            function showLocationInfo(lngLat) {
+                // Имитация получения информации
+                const mockData = {
+                    address: 'Примерная улица, Москва',
+                    traffic: 6,
+                    speed: 45,
+                    incidents: 2
+                };
+                
+                document.getElementById('trafficScore').textContent = mockData.traffic;
+                document.getElementById('avgSpeed').textContent = `${mockData.speed} км/ч`;
+                document.getElementById('incidentsCount').textContent = mockData.incidents;
+                
+                trafficInfoPanel.classList.add('active');
+                
+                // Автоматическое скрытие через 10 секунд
+                setTimeout(() => {
+                    trafficInfoPanel.classList.remove('active');
+                }, 10000);
+            }
+            
+            // Показ попапа инцидента
+            function showIncidentPopup(feature) {
+                const properties = feature.properties;
+                const coordinates = feature.geometry.coordinates.slice();
+                
+                while (Math.abs(e.lngLat.lng - coordinates[0]) > 180) {
+                    coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
+                }
+                
+                const popup = new mapboxgl.Popup()
+                    .setLngLat(coordinates)
+                    .setHTML(`
+                        <div class="incident-popup">
+                            <h3>${properties.title}</h3>
+                            <p><i class="fas fa-info-circle"></i> ${properties.description}</p>
+                            <p><i class="fas fa-clock"></i> ${properties.time}</p>
+                            <p><i class="fas fa-exclamation-triangle"></i> ${properties.severity === 'high' ? 'Высокая важность' : 'Средняя важность'}</p>
+                            <div class="popup-actions">
+                                <button class="btn-primary btn-small" onclick="showNotification('Отмечено как актуальное')">
+                                    Актуально
+                                </button>
+                                <button class="btn-outline btn-small" onclick="showNotification('Отмечено как неактуальное')">
+                                    Неактуально
+                                </button>
+                            </div>
+                        </div>
+                    `)
+                    .addTo(map);
+            }
+            
+            // Обновление данных трафика
+            function updateTrafficData() {
+                // Имитация обновления данных
+                const newTrafficScore = (Math.random() * 10).toFixed(1);
+                const newAvgSpeed = Math.floor(Math.random() * 30) + 30;
+                const newIncidents = Math.floor(Math.random() * 5) + 10;
+                
+                document.getElementById('trafficScore').textContent = newTrafficScore;
+                document.getElementById('avgSpeed').textContent = `${newAvgSpeed} км/ч`;
+                document.getElementById('incidentsCount').textContent = newIncidents;
+                document.getElementById('updateTime').textContent = 'Только что';
+                
+                // Обновляем информацию в сайдбаре
+                document.querySelector('.map-subtitle').textContent = 
+                    `${document.querySelector('.map-subtitle').textContent.split('•')[0]} • Обновлено только что`;
+            }
+            
+            // Обновление информации о трафике
+            function updateTrafficInfo() {
+                // Здесь будет обновление информации на основе текущего вида карты
+                const center = map.getCenter();
+                // Можно сделать запрос к API для получения данных по текущей области
+            }
+            
+            // Запуск обновления данных
+            function startDataUpdates() {
+                // Обновляем данные каждые 30 секунд
+                setInterval(updateTrafficData, 30000);
+                
+                // Первое обновление через 2 секунды
+                setTimeout(updateTrafficData, 2000);
+            }
+            
+            // Вспомогательные функции
+            function debounce(func, wait) {
+                let timeout;
+                return function executedFunction(...args) {
+                    const later = () => {
+                        clearTimeout(timeout);
+                        func(...args);
+                    };
+                    clearTimeout(timeout);
+                    timeout = setTimeout(later, wait);
+                };
+            }
+            
+            function showNotification(message) {
+                const notification = document.createElement('div');
+                notification.className = 'notification';
+                notification.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    <span>${message}</span>
+                `;
+                
+                notification.style.position = 'fixed';
+                notification.style.top = '1rem';
+                notification.style.right = '1rem';
+                notification.style.background = 'white';
+                notification.style.padding = '1rem';
+                notification.style.borderRadius = '0.5rem';
+                notification.style.boxShadow = 'var(--shadow-lg)';
+                notification.style.display = 'flex';
+                notification.style.alignItems = 'center';
+                notification.style.gap = '0.75rem';
+                notification.style.zIndex = '2000';
+                notification.style.animation = 'slideInRight 0.3s ease';
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+        });
+        
+        // Глобальные функции для обработки кликов в попапах
+        window.showNotification = function(message) {
+            alert(message); // Упрощенная версия для демо
+        };
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>
